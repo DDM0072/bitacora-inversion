@@ -3,7 +3,7 @@ Se ejecuta en GitHub Actions (ver .github/workflows/descargar-precios.yml)."""
 import os
 import yfinance as yf
 
-TICKERS = ["QQQ", "VIG", "VDE", "TLT", "VTIP", "SPY"]
+TICKERS = ["QQQ", "VIG", "VDE", "TLT", "VTIP", "SPY", "IWM", "VEA", "VWO", "SMH"]
 INICIO = "2007-01-01"
 
 datos = yf.download(TICKERS, start=INICIO, auto_adjust=True, progress=False)["Close"]
