@@ -10,7 +10,7 @@
   if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
   document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=11">
 <script src="marked.min.js"></script>
 </head>
 <body>
@@ -28,11 +28,11 @@
 
 <div id="app" hidden>
   <header class="topbar">
-    <a href="#/" class="brand"><span class="brand-mark sm">B</span> Bitácora de inversión</a>
+    <a href="#/" class="brand"><span class="brand-mark sm">B</span><span class="brand-text">Bitácora de inversión</span></a>
     <div class="right">
       <nav>
-        <a href="#/" data-nav="registros">Registros</a>
-        <a href="#/lecciones" data-nav="lecciones">Lecciones</a>
+        <a href="#/" data-nav="tesis">Tesis</a>
+        <a href="#/calibracion" data-nav="calibracion">Calibración</a>
       </nav>
       <button class="theme-btn" type="button" data-theme-toggle aria-label="Cambiar entre modo claro y oscuro"></button>
     </div>
@@ -40,6 +40,6 @@
   <main id="view"></main>
   <footer class="foot">Actualizado <span id="updated"></span></footer>
 </div>
-<script src="app.js?v=9"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>

@@ -1,11 +1,7 @@
-// Bitácora de inversión — sitio estático. Los datos viven en data/registros.json.
+// Bitácora de inversión — sitio estático. Los datos viven en data/registros.json (lista "tesis").
 const PASS_HASH = "3ef3e6e542039b668d905faae284e1bb05b538834482c17b66b7d320a16a01fb"; // SHA-256 de la contraseña
 const KEY = "bitacora-ok";
-
-const ESTADOS = {
-  "activa": "st-activa", "en revisión": "st-revision", "cerrada": "st-cerrada", "borrador": "st-borrador"
-};
-const state = { data: null, tipo: "Todos", estado: "Todos", q: "" };
+const state = { data: null };
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -14,11 +10,35 @@ const today = () => new Date().toISOString().slice(0, 10);
 const MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
 function fmt(d) {
   if (!d) return "—";
-  const [y, m, day] = d.split("-");
+  const [y, m, day] = String(d).split("-");
   if (!m) return y;
   return (day ? `${+day} ` : "") + `${MESES[+m - 1]} ${y}`;
 }
-const overdue = r => r.estado !== "cerrada" && r.proxima_revision && r.proxima_revision <= today();
+const VEREDICTO = { abierta: "Abierta", confirmada: "Confirmada", refutada: "Refutada", mixta: "Mixta" };
+const isOpen = t => t.estado === "abierta";
+const overdue = t => isOpen(t) && t.proxima_revision && t.proxima_revision <= today();
+
+// Estado de cada elemento: confirma → pendiente | cumplido | no cumplido ; refuta → pendiente | activado | descartado
+function score(t) {
+  const el = t.elementos || [];
+  const c = el.filter(e => e.tipo === "confirma"), r = el.filter(e => e.tipo === "refuta");
+  return {
+    cTot: c.length, cOk: c.filter(e => e.estado === "cumplido").length, cNo: c.filter(e => e.estado === "no cumplido").length,
+    rTot: r.length, rOn: r.filter(e => e.estado === "activado").length
+  };
+}
+function scoreLine(t) {
+  const s = score(t);
+  return `${s.cOk} de ${s.cTot} confirmadores cumplidos · ${s.rOn ? `<b class="neg">${s.rOn} refutador${s.rOn > 1 ? "es" : ""} activado${s.rOn > 1 ? "s" : ""}</b>` : "ningún refutador activado"}`;
+}
+function dots(t) {
+  return (t.elementos || []).map(e => {
+    const k = e.tipo === "confirma"
+      ? (e.estado === "cumplido" ? "ok" : e.estado === "no cumplido" ? "no" : "pend")
+      : (e.estado === "activado" ? "no" : e.estado === "descartado" ? "ok" : "pend");
+    return `<span class="dot ${k}" title="${esc(e.texto)}"></span>`;
+  }).join("");
+}
 
 // ---------- Tema claro / oscuro ----------
 function paintThemeButtons() {
@@ -65,137 +85,139 @@ if (unlocked()) start();
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on",
-    (a.dataset.nav === "lecciones") === h.startsWith("lecciones")));
-  if (h.startsWith("r/")) renderDetail(decodeURIComponent(h.slice(2)));
-  else if (h.startsWith("lecciones")) renderLessons();
+    (a.dataset.nav === "calibracion") === h.startsWith("calibracion")));
+  if (h.startsWith("t/")) renderThesis(decodeURIComponent(h.slice(2)));
+  else if (h.startsWith("calibracion")) renderCalibration();
   else renderHome();
   window.scrollTo(0, 0);
 }
 
 // ---------- Inicio ----------
 function renderHome() {
-  const rs = state.data.registros;
-  const tipos = ["Todos", ...new Set(rs.map(r => r.tipo))];
-  const estados = ["Todos", ...Object.keys(ESTADOS).filter(e => rs.some(r => r.estado === e))];
-  const n = e => rs.filter(r => r.estado === e).length;
+  const all = state.data.tesis || [];
+  const open = all.filter(isOpen).sort((a, b) => (overdue(b) - overdue(a)) || (a.proxima_revision || "").localeCompare(b.proxima_revision || ""));
+  const closed = all.filter(t => !isOpen(t)).sort((a, b) => ((b.resultado || {}).fecha || "").localeCompare((a.resultado || {}).fecha || ""));
   $("#view").innerHTML = `
-    <section class="hero">
-      <div><h1>Registros</h1><p>Tesis, hipótesis y ejercicios — de lo planteado a lo ocurrido.</p></div>
-    </section>
-    <section class="stats">
-      <div class="stat s-alert ${rs.some(overdue) ? "on" : ""}"><b>${rs.filter(overdue).length}</b><span>Revisión pendiente</span></div>
-      <div class="stat s-activa"><b>${n("activa")}</b><span>Activas</span></div>
-      <div class="stat s-revision"><b>${n("en revisión")}</b><span>En revisión</span></div>
-      <div class="stat s-cerrada"><b>${n("cerrada")}</b><span>Cerradas</span></div>
-    </section>
-    <section class="panel">
-      <input class="search" id="q" placeholder="Buscar por título, activo o etiqueta…" value="${esc(state.q)}">
-      <div class="frow"><span class="label">Tipo</span>
-        <div class="seg" id="f-tipo">${tipos.map(t => `<button class="chip ${t === state.tipo ? "on" : ""}" data-v="${esc(t)}">${esc(t)}</button>`).join("")}</div></div>
-      <div class="frow"><span class="label">Estado</span>
-        <div class="seg" id="f-estado">${estados.map(t => `<button class="chip ${t === state.estado ? "on" : ""}" data-v="${esc(t)}">${t === "Todos" ? "Todos" : esc(t[0].toUpperCase() + t.slice(1))}</button>`).join("")}</div></div>
-    </section>
-    <section class="grid" id="grid"></section>`;
-  $("#q").addEventListener("input", e => { state.q = e.target.value; drawGrid(); });
-  $("#f-tipo").addEventListener("click", e => { if (e.target.dataset.v) { state.tipo = e.target.dataset.v; renderHome(); } });
-  $("#f-estado").addEventListener("click", e => { if (e.target.dataset.v) { state.estado = e.target.dataset.v; renderHome(); } });
-  drawGrid();
+    <section class="hero"><h1>Tesis</h1><p>Qué pensaba, con qué información, y qué pasó después.</p></section>
+    <h2 class="group">Abiertas <span>${open.length}</span></h2>
+    ${open.length ? `<div class="list">${open.map(openCard).join("")}</div>` : `<p class="empty">No hay tesis abiertas.</p>`}
+    <h2 class="group">Cerradas <span>${closed.length}</span></h2>
+    ${closed.length ? `<div class="rows">${closed.map(closedRow).join("")}</div>` : `<p class="empty">Aún no hay tesis cerradas. Cada tesis que cierres aparece aquí con su veredicto y su lección.</p>`}`;
 }
-
-function drawGrid() {
-  const q = state.q.toLowerCase();
-  const rs = state.data.registros
-    .filter(r => state.tipo === "Todos" || r.tipo === state.tipo)
-    .filter(r => state.estado === "Todos" || r.estado === state.estado)
-    .filter(r => !q || [r.titulo, r.tesis, ...(r.activos || []), ...(r.etiquetas || [])].join(" ").toLowerCase().includes(q))
-    .sort((a, b) => (overdue(b) - overdue(a)) || (b.fecha || "").localeCompare(a.fecha || ""));
-  $("#grid").innerHTML = rs.length ? rs.map(card).join("") : `<p class="empty">Sin registros con esos filtros.</p>`;
-}
-
-function card(r) {
-  const c = (ESTADOS[r.estado] || "st-").slice(3);
-  return `<a class="card c-${c}" href="#/r/${encodeURIComponent(r.id)}">
-    <div class="meta">
-      <span class="pill ${ESTADOS[r.estado] || ""}">${esc(r.estado)}</span>
-      ${overdue(r) ? `<span class="pill st-alert">Revisar</span>` : ""}
-      <span>${esc(r.tipo)}</span>
-    </div>
-    <h3>${esc(r.titulo)}</h3>
-    <p class="thesis">${esc(r.tesis)}</p>
-    <div class="meta">${(r.activos || []).map(a => `<span class="tag">${esc(a)}</span>`).join("")}</div>
-    <div class="foot-row"><span>${fmt(r.fecha)}</span><span class="${overdue(r) ? "due" : ""}">Próx. revisión: ${fmt(r.proxima_revision)}</span></div>
+function openCard(t) {
+  return `<a class="tcard ${overdue(t) ? "due" : ""}" href="#/t/${encodeURIComponent(t.id)}">
+    <div class="tcard-top"><span class="v v-abierta">Abierta</span><span class="muted">${fmt(t.fecha)}</span>
+      <span class="spacer"></span>${overdue(t) ? `<span class="alert">Revisión vencida · ${fmt(t.proxima_revision)}</span>` : `<span class="muted">Próx. revisión ${fmt(t.proxima_revision)}</span>`}</div>
+    <h3>${esc(t.titulo)}</h3>
+    <p class="tline">${esc(t.tesis)}</p>
+    <div class="score"><span class="dots">${dots(t)}</span><span>${scoreLine(t)}</span></div>
   </a>`;
 }
+function closedRow(t) {
+  const lec = ((t.autoevaluacion || {}).ajustes || [])[0] || ((t.autoevaluacion || {}).se_escapo || [])[0] || "";
+  return `<a class="crow" href="#/t/${encodeURIComponent(t.id)}">
+    <span class="v v-${t.estado}">${VEREDICTO[t.estado] || esc(t.estado)}</span>
+    <div><b>${esc(t.titulo)}</b>${lec ? `<span class="muted">${esc(lec)}</span>` : ""}</div>
+    <span class="muted nowrap">${fmt((t.resultado || {}).fecha || t.fecha)}</span></a>`;
+}
 
-// ---------- Detalle ----------
-function renderDetail(id) {
-  const r = state.data.registros.find(x => x.id === id);
-  if (!r) { $("#view").innerHTML = `<a class="back" href="#/">← Registros</a><p class="empty">No encontré ese registro.</p>`; return; }
-  const list = xs => (xs && xs.length) ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p>Sin registros aún</p>`;
-  const sec = (title, body, note = "", open = false) => body ? `<details class="sec" ${open ? "open" : ""}><summary>${esc(title)}${note ? `<small>${esc(note)}</small>` : ""}</summary><div class="sec-body">${body}</div></details>` : "";
-
-  const secciones = (r.secciones || []).map(s => sec(s.titulo, `<div class="md">${md(s.contenido)}</div>`)).join("");
-  const escenarios = (r.escenarios || []).length ? `<div class="scen">${r.escenarios.map(s => `
-      <div class="scen-card"><h4>${esc(s.nombre)}${s.prob ? `<span class="prob">${esc(s.prob)}</span>` : ""}</h4>
-      <p>${esc(s.descripcion)}</p>${s.disparador ? `<p class="trig">Disparador: ${esc(s.disparador)}</p>` : ""}</div>`).join("")}</div>` : "";
-  const riesgos = (r.riesgos || []).length ? r.riesgos.map(x => `
-      <div class="risk"><span class="sev ${esc(x.severidad || "media")}">${esc(x.severidad || "media")}</span>
-      <div><b>${esc(x.riesgo)}</b>${x.mitigante ? `<div class="why">Qué vigilar: ${esc(x.mitigante)}</div>` : ""}</div></div>`).join("") : "";
-  const seg = (r.seguimiento || []).length ? `<div class="timeline">${r.seguimiento.map(s => `
-      <div class="tl ${s.real ? "" : "pending"}"><div class="date">${fmt(s.fecha)}${s.titulo ? " · " + esc(s.titulo) : ""}</div>
-      ${(s.estimado || s.real) ? `<div class="cmp"><div><span>Estimado</span>${esc(s.estimado || "—")}</div><div><span>Real</span>${s.real ? esc(s.real) : `<b class="pend">Pendiente</b>`}</div></div>` : ""}
-      ${s.nota ? `<p>${esc(s.nota)}</p>` : ""}</div>`).join("")}</div>` : "";
-  const rt = r.retro || {};
-  const retro = Object.values(rt).some(v => v && v.length) ? `<div class="retro">
-      <div class="r-good"><h4>Lo que estuvo bien</h4>${list(rt.fortalezas)}</div>
-      <div class="r-gap"><h4>Brechas</h4>${list(rt.brechas)}</div>
-      <div class="r-bias"><h4>Sesgos detectados</h4>${list(rt.sesgos)}</div>
-      <div class="r-adj"><h4>Ajustes al modelo mental</h4>${list(rt.ajustes)}</div></div>` : "";
+// ---------- Tesis ----------
+function renderThesis(id) {
+  const t = (state.data.tesis || []).find(x => x.id === id);
+  if (!t) { $("#view").innerHTML = `<a class="back" href="#/">← Tesis</a><p class="empty">No encontré esa tesis.</p>`; return; }
+  const els = t.elementos || [];
+  const elRow = e => {
+    const lab = e.tipo === "confirma"
+      ? { pendiente: ["pend", "Pendiente"], cumplido: ["ok", "Cumplido"], "no cumplido": ["no", "No cumplido"] }[e.estado]
+      : { pendiente: ["pend", "Pendiente"], activado: ["no", "Activado"], descartado: ["ok", "Descartado"] }[e.estado];
+    const [k, txt] = lab || ["pend", esc(e.estado)];
+    return `<div class="el"><span class="el-id">${esc(e.id)}</span>
+      <div class="el-body">${esc(e.texto)}${e.umbral ? `<span class="muted">Umbral: ${esc(e.umbral)}</span>` : ""}</div>
+      <span class="st st-${k}">${txt}</span></div>`;
+  };
+  const byId = Object.fromEntries(els.map(e => [e.id, e]));
+  const evo = (t.evolucion || []).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  const ae = t.autoevaluacion;
+  const list = xs => (xs && xs.length) ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">—</p>`;
 
   $("#view").innerHTML = `
-    <a class="back" href="#/">← Registros</a>
-    <div class="detail-head">
-      <div class="meta"><span class="pill ${ESTADOS[r.estado] || ""}">${esc(r.estado)}</span>
-        ${overdue(r) ? `<span class="pill st-alert">Revisión pendiente</span>` : ""}
-        <span>${esc(r.tipo)}</span>${(r.etiquetas || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-      <h1>${esc(r.titulo)}</h1>
-    </div>
-    <section class="quick">
-      <div class="label">Tesis</div>
-      <p class="thesis-big">${esc(r.tesis)}</p>
-      <div class="qgrid">
-        <div class="qbox conf"><div class="label">La confirma</div>${list(r.confirma)}</div>
-        <div class="qbox ref"><div class="label">La refuta</div>${list(r.refuta)}</div>
-      </div>
-      ${r.conclusion ? `<div class="conclusion"><div class="label">Dónde estamos</div><p>${esc(r.conclusion)}</p></div>` : ""}
+    <a class="back" href="#/">← Tesis</a>
+    <header class="thead">
+      <div class="tcard-top"><span class="v v-${t.estado}">${VEREDICTO[t.estado] || esc(t.estado)}</span>
+        <span class="muted">${(t.activos || []).map(esc).join(" · ")}</span></div>
+      <h1>${esc(t.titulo)}</h1>
+      <div class="score big"><span class="dots">${dots(t)}</span><span>${scoreLine(t)}</span></div>
       <div class="facts">
-        <div><span>Planteada</span>${fmt(r.fecha)}</div>
-        <div><span>Horizonte</span>${esc(r.horizonte || "—")}</div>
-        <div><span>Próxima revisión</span>${fmt(r.proxima_revision)}</div>
-        ${(r.activos || []).length ? `<div><span>Activos</span>${r.activos.map(esc).join(", ")}</div>` : ""}
+        <div><span>Planteada</span>${fmt(t.fecha)}</div>
+        <div><span>Horizonte</span>${esc(t.horizonte || "—")}</div>
+        ${isOpen(t) ? `<div class="${overdue(t) ? "neg" : ""}"><span>Próxima revisión</span>${fmt(t.proxima_revision)}</div>` : ""}
       </div>
+    </header>
+
+    <section class="part">
+      <div class="part-h"><span class="n">1</span><h2>Contexto</h2><small>al plantearla · ${fmt(t.fecha)}</small></div>
+      <div class="md">${md(t.contexto)}</div>
     </section>
-    ${secciones}
-    ${sec("Escenarios", escenarios, `${(r.escenarios || []).length}`)}
-    ${sec("Riesgos a considerar", riesgos, `${(r.riesgos || []).length}`)}
-    ${sec("Seguimiento — estimado vs. real", seg, `${(r.seguimiento || []).length} entradas`)}
-    ${sec("Retroalimentación y lecciones", retro)}`;
+
+    <section class="part key">
+      <div class="part-h"><span class="n">2</span><h2>Tesis</h2></div>
+      <p class="thesis-big">${esc(t.tesis)}</p>
+      ${(t.evidencia || []).length ? `<div class="label">Con qué información llegué</div>${list(t.evidencia)}` : ""}
+    </section>
+
+    <section class="part">
+      <div class="part-h"><span class="n">3</span><h2>Qué la confirma y qué la refuta</h2></div>
+      <div class="label pos">La confirma</div>
+      ${els.filter(e => e.tipo === "confirma").map(elRow).join("") || `<p class="muted">—</p>`}
+      <div class="label neg" style="margin-top:14px">La refuta</div>
+      ${els.filter(e => e.tipo === "refuta").map(elRow).join("") || `<p class="muted">—</p>`}
+    </section>
+
+    <section class="part">
+      <div class="part-h"><span class="n">4</span><h2>Evolución</h2><small>solo hechos que confirman o refutan</small></div>
+      ${evo.length ? `<div class="timeline">${evo.map(ev => {
+        const e = byId[ev.elemento];
+        const pos = ev.efecto === "confirma";
+        return `<div class="tl ${pos ? "pos" : "negv"}"><div class="date">${fmt(ev.fecha)}</div>
+          <p>${esc(ev.hecho)}</p>
+          ${e ? `<div class="tl-link"><span class="st st-${pos ? "ok" : "no"}">${pos ? "✓ Confirma" : "✗ Refuta"}</span> ${esc(e.id)} · ${esc(e.texto)}</div>` : ""}</div>`;
+      }).join("")}</div>` : `<p class="muted">Todavía no hay hechos que confirmen o refuten esta tesis.</p>`}
+    </section>
+
+    <section class="part ${t.resultado ? "" : "pending"}">
+      <div class="part-h"><span class="n">5</span><h2>Resultado</h2></div>
+      ${t.resultado ? `<p><span class="v v-${t.estado}">${VEREDICTO[t.estado]}</span> <span class="muted">${fmt(t.resultado.fecha)}</span></p><div class="md">${md(t.resultado.que_paso)}</div>`
+        : `<p class="muted">Se completa al cerrar la tesis.</p>`}
+    </section>
+
+    <section class="part ${ae ? "" : "pending"}">
+      <div class="part-h"><span class="n">6</span><h2>Autoevaluación</h2></div>
+      ${ae ? `<div class="ae">
+          <div><div class="label">Cómo pude pronosticar mejor</div>${list(ae.mejor_pronostico)}</div>
+          <div><div class="label">Qué se me escapó</div>${list(ae.se_escapo)}</div>
+          <div><div class="label">Qué ajusto</div>${list(ae.ajustes)}</div></div>`
+        : `<p class="muted">Se completa al cerrar la tesis: qué pude haber pronosticado mejor y qué se escapó de mi visión.</p>`}
+    </section>
+
+    ${(t.anexos || []).map(a => `<details class="sec"><summary>${esc(a.titulo)}<small>anexo</small></summary><div class="sec-body md">${md(a.contenido)}</div></details>`).join("")}`;
 }
 
-// ---------- Lecciones ----------
-function renderLessons() {
-  const items = [];
-  state.data.registros.forEach(r => {
-    const rt = r.retro || {};
-    (rt.sesgos || []).forEach(t => items.push({ k: "sesgo", t, r }));
-    (rt.ajustes || []).forEach(t => items.push({ k: "ajuste", t, r }));
-    (rt.brechas || []).forEach(t => items.push({ k: "brecha", t, r }));
-  });
-  items.sort((a, b) => (b.r.fecha || "").localeCompare(a.r.fecha || ""));
-  const label = { sesgo: "Sesgo", ajuste: "Ajuste al modelo mental", brecha: "Brecha a cerrar" };
+// ---------- Calibración ----------
+function renderCalibration() {
+  const closed = (state.data.tesis || []).filter(t => !isOpen(t));
+  const n = k => closed.filter(t => t.estado === k).length;
   $("#view").innerHTML = `
-    <section class="hero"><div><h1>Lecciones</h1><p>Sesgos, brechas y ajustes acumulados en todos los registros.</p></div></section>
-    ${items.length ? items.map(i => `<div class="lesson ${i.k}"><div class="kind">${label[i.k]}</div><p>${esc(i.t)}</p>
-      <a class="src" href="#/r/${encodeURIComponent(i.r.id)}">${esc(i.r.titulo)} · ${fmt(i.r.fecha)}</a></div>`).join("")
-      : `<p class="empty">Aún no hay lecciones registradas.</p>`}`;
+    <section class="hero"><h1>Calibración</h1><p>Cómo se comparan mis tesis con lo que ocurrió, y qué aprendí de cada una.</p></section>
+    ${closed.length ? `
+      <div class="cal">
+        <div><b>${n("confirmada")}</b><span>Confirmadas</span></div>
+        <div><b>${n("mixta")}</b><span>Mixtas</span></div>
+        <div><b>${n("refutada")}</b><span>Refutadas</span></div>
+        <div><b>${Math.round(100 * n("confirmada") / closed.length)}%</b><span>Tasa de acierto</span></div>
+      </div>
+      ${closed.map(t => `<a class="lesson" href="#/t/${encodeURIComponent(t.id)}">
+        <div class="tcard-top"><span class="v v-${t.estado}">${VEREDICTO[t.estado]}</span><b>${esc(t.titulo)}</b></div>
+        ${list2("Qué se me escapó", (t.autoevaluacion || {}).se_escapo)}${list2("Qué ajusto", (t.autoevaluacion || {}).ajustes)}</a>`).join("")}`
+      : `<p class="empty">Aparece cuando cierres la primera tesis.</p>`}`;
 }
+const list2 = (l, xs) => (xs && xs.length) ? `<div class="label">${l}</div><ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";

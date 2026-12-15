@@ -1,99 +1,37 @@
 {
   "actualizado": "2026-12-15",
-  "registros": [
+  "tesis": [
     {
       "id": "2026-12-nucleo-portafolio",
-      "titulo": "Núcleo del portafolio: agregar un activo de crisis",
-      "tipo": "Portafolio",
-      "estado": "en revisión",
+      "titulo": "Núcleo del portafolio con 20% de protección para crisis",
       "fecha": "2026-12",
+      "estado": "abierta",
+      "horizonte": "10+ años; validación con datos históricos en dic-2026",
       "proxima_revision": "2026-12-31",
-      "horizonte": "10+ años",
-      "activos": [
-        "QQQ",
-        "VIG",
-        "VDE",
-        "Bonos largos del Tesoro",
-        "TIPS corto plazo"
+      "activos": ["QQQ", "VIG", "TLT", "VTIP", "VDE"],
+      "contexto": "- **Mercado:** el Nasdaq venía de una corrección en noviembre; no había intención de vender.\n- **Portafolio de partida:** ~60% QQQ, 30% VIG, 10% VDE. Largo plazo, rebalanceo solo con aportaciones (sin vender, por comisiones e impuestos). Aportaciones pausadas en diciembre para reforzar la reserva de corto plazo.\n- **Cómo se llegó aquí:** primero se definió el trabajo de cada activo (QQQ = crecimiento con volatilidad aceptada; VIG = ancla de calidad). Faltaba un activo al cual recurrir cuando todo cae. El criterio cambió de *maximizar rendimiento en todo escenario* a *minimizar pérdidas en crisis*. El oro se descartó por improductivo; se mantuvo VDE contra inflación y se agregaron bonos largos (recesión) y TIPS de corto plazo (inflación).\n- **Información disponible:** solo razonamiento y memoria de episodios (COVID 2020, inflación 2022). Sin datos procesados: Yahoo Finance estaba bloqueado en el entorno de Claude.",
+      "tesis": "Un núcleo de QQQ 60%, VIG 20%, bonos largos del Tesoro 10%, TIPS de corto plazo 5% y VDE 5% reduce de forma relevante la caída del portafolio en crisis, sin ceder demasiado crecimiento en años buenos.",
+      "evidencia": [
+        "En la recesión de 2020 los bonos largos del Tesoro subieron mientras las acciones caían",
+        "En inflación (2022) los bonos largos cayeron junto con las acciones; energía y bonos ligados a inflación resistieron mejor",
+        "Como no se puede anticipar el tipo de crisis, la protección se reparte entre ambos regímenes"
       ],
-      "etiquetas": [
-        "Asignación de activos",
-        "Correlaciones"
+      "elementos": [
+        { "id": "c1", "tipo": "confirma", "texto": "Correlación QQQ–VIG entre 0.4 y 0.6", "estado": "pendiente" },
+        { "id": "c2", "tipo": "confirma", "texto": "En recesión (2008, 2020) los bonos largos suben mientras QQQ cae", "estado": "pendiente" },
+        { "id": "c3", "tipo": "confirma", "texto": "En inflación (2022) VDE y TIPS amortiguan mientras los bonos largos caen con QQQ", "estado": "pendiente" },
+        { "id": "r1", "tipo": "refuta", "texto": "La caída máxima del esquema no mejora de forma relevante frente al portafolio de partida (60/30/10)", "umbral": "Por definir: ¿cuántos puntos de caída máxima son 'relevantes'?", "estado": "pendiente" },
+        { "id": "r2", "tipo": "refuta", "texto": "El rendimiento cedido en años buenos es mayor al que está dispuesto a aceptar", "umbral": "Por definir", "estado": "pendiente" }
       ],
-      "tesis": "Un núcleo con 80% en crecimiento y calidad (QQQ + VIG) y 20% de protección (bonos largos, TIPS de corto plazo y VDE) reduce la caída del portafolio en crisis sin renunciar demasiado al crecimiento en años buenos.",
-      "confirma": [
-        "Correlación QQQ–VIG entre 0.4 y 0.6",
-        "En recesiones tipo COVID los bonos largos del Tesoro suben mientras QQQ cae",
-        "En episodios inflacionarios VDE y los TIPS amortiguan mientras los bonos largos caen junto con QQQ"
-      ],
-      "refuta": [
-        "La caída máxima del esquema propuesto no mejora de forma relevante frente al portafolio actual",
-        "El costo en rendimiento en años buenos resulta mayor que lo que está dispuesto a ceder"
-      ],
-      "conclusion": "Esquema tentativo: QQQ 60%, VIG 20%, bonos largos 10%, TIPS corto plazo 5%, VDE 5%, construido solo con aportaciones. Pendiente correr el análisis con datos (analisis_nucleo.py) antes de hacerlo definitivo.",
-      "secciones": [
+      "evolucion": [],
+      "resultado": null,
+      "autoevaluacion": null,
+      "anexos": [
         {
-          "titulo": "Rol de cada activo",
-          "contenido": "- **QQQ**: herramienta de largo plazo enfocada en crecimiento, aceptando mayor volatilidad y de bajo mantenimiento. Dejó de hacer su trabajo si las utilidades crecen al ritmo de la economía (~4.5% nominal) o menos durante ~2 años seguidos.\n- **VIG**: ancla de calidad que amortigua la volatilidad de QQQ; se acepta que su correlación no será cero.\n- **Bonos largos del Tesoro**: protección en recesión.\n- **TIPS de corto plazo**: protección ante inflación sin tanta sensibilidad a tasas.\n- **VDE**: protección contra inflación vía energía.\n- **Oro**: descartado por improductivo."
-        },
-        {
-          "titulo": "Criterio de decisión",
-          "contenido": "Minimizar pérdidas en crisis, no maximizar rendimiento en todo escenario. Como no se puede adivinar el tipo de crisis (recesión vs. inflación), la protección se reparte. Prioridad declarada: le dolería más crecer menos en años buenos que caer más en una crisis, por eso la protección se limita a ~20%."
+          "titulo": "Datos para la validación",
+          "contenido": "Precios ajustados diarios (QQQ, VIG, VDE, TLT, VTIP, SPY desde 2007) se descargan automáticamente cada viernes con GitHub Actions: `analisis/descargar_precios.py` → `analisis/datos/precios.csv`."
         }
-      ],
-      "escenarios": [
-        {
-          "nombre": "Recesión deflacionaria",
-          "descripcion": "QQQ y VIG caen; bonos largos suben y compensan parte.",
-          "disparador": "Desempleo al alza, recortes agresivos de tasas"
-        },
-        {
-          "nombre": "Shock inflacionario",
-          "descripcion": "Bonos largos caen junto con QQQ; VDE y TIPS amortiguan.",
-          "disparador": "Inflación subyacente acelerándose, tasas al alza"
-        },
-        {
-          "nombre": "Expansión",
-          "descripcion": "La protección resta rendimiento; QQQ y VIG cargan el resultado.",
-          "disparador": "Crecimiento sólido con inflación estable"
-        }
-      ],
-      "riesgos": [
-        {
-          "riesgo": "Hipótesis de correlaciones sin validar con datos",
-          "severidad": "alta",
-          "mitigante": "Correr analisis_nucleo.py en local (Claude Code) por régimen: calma, inflación, recesión"
-        },
-        {
-          "riesgo": "20% de protección puede ser poco para cubrir una crisis profunda",
-          "severidad": "media",
-          "mitigante": "Comparar caída máxima histórica del esquema vs. actual"
-        }
-      ],
-      "seguimiento": [
-        {
-          "fecha": "2026-12",
-          "titulo": "Hipótesis antes de ver datos",
-          "estimado": "Correlación QQQ–VIG 0.4–0.6; bonos largos inversos a QQQ en calma y recesión, pero no en inflación",
-          "real": "",
-          "nota": "Yahoo Finance bloqueado en el entorno de Claude; correr en local."
-        }
-      ],
-      "retro": {
-        "fortalezas": [
-          "Formuló hipótesis antes de ver los datos",
-          "Definió el rol de cada activo y la señal de que dejó de cumplirlo"
-        ],
-        "brechas": [
-          "La asignación tentativa aún no tiene números de caída máxima y rendimiento por régimen"
-        ],
-        "sesgos": [
-          "Reconoció que estaba 'casado' con maximizar rendimiento en todo escenario"
-        ],
-        "ajustes": [
-          "Un activo se conserva mientras siga haciendo el trabajo para el que se 'contrató'"
-        ]
-      }
+      ]
     }
   ]
 }
