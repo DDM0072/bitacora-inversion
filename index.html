@@ -5,11 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Bitácora de inversión</title>
-<link rel="stylesheet" href="styles.css?v=6">
+<script>
+  (function(){var t;try{t=localStorage.getItem("bitacora-tema")}catch(e){}
+  if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+  document.documentElement.dataset.theme=t;})();
+</script>
+<link rel="stylesheet" href="styles.css?v=9">
 <script src="marked.min.js"></script>
 </head>
 <body>
 <div id="gate" class="gate">
+  <button class="theme-btn" type="button" data-theme-toggle aria-label="Cambiar entre modo claro y oscuro"></button>
   <form id="gate-form" class="gate-card">
     <div class="brand-mark">B</div>
     <h1>Bitácora de inversión</h1>
@@ -23,14 +29,17 @@
 <div id="app" hidden>
   <header class="topbar">
     <a href="#/" class="brand"><span class="brand-mark sm">B</span> Bitácora de inversión</a>
-    <nav>
-      <a href="#/" data-nav="registros">Registros</a>
-      <a href="#/lecciones" data-nav="lecciones">Lecciones</a>
-    </nav>
+    <div class="right">
+      <nav>
+        <a href="#/" data-nav="registros">Registros</a>
+        <a href="#/lecciones" data-nav="lecciones">Lecciones</a>
+      </nav>
+      <button class="theme-btn" type="button" data-theme-toggle aria-label="Cambiar entre modo claro y oscuro"></button>
+    </div>
   </header>
   <main id="view"></main>
   <footer class="foot">Actualizado <span id="updated"></span></footer>
 </div>
-<script src="app.js?v=6"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>

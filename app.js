@@ -20,6 +20,22 @@ function fmt(d) {
 }
 const overdue = r => r.estado !== "cerrada" && r.proxima_revision && r.proxima_revision <= today();
 
+// ---------- Tema claro / oscuro ----------
+function paintThemeButtons() {
+  const dark = document.documentElement.dataset.theme === "dark";
+  document.querySelectorAll("[data-theme-toggle]").forEach(b => {
+    b.textContent = dark ? "☀" : "☾";
+    b.title = dark ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
+  });
+}
+document.querySelectorAll("[data-theme-toggle]").forEach(b => b.addEventListener("click", () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t;
+  try { localStorage.setItem("bitacora-tema", t); } catch {}
+  paintThemeButtons();
+}));
+paintThemeButtons();
+
 // ---------- Contraseña ----------
 async function sha(t) {
   const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
