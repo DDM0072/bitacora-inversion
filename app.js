@@ -35,7 +35,7 @@ $("#gate-form").addEventListener("submit", async e => {
 
 // ---------- Arranque ----------
 async function start() {
-  $("#gate").hidden = true; $("#app").hidden = false;
+  $("#gate").hidden = true; $("#gate").style.display = "none"; $("#app").hidden = false;
   if (!state.data) {
     const res = await fetch("data/registros.json?v=" + Date.now());
     state.data = await res.json();
