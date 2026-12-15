@@ -1,0 +1,29 @@
+name: Descargar precios
+on:
+  push:
+    paths:
+      - "analisis/descargar_precios.py"
+      - ".github/workflows/descargar-precios.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: "0 23 * * 5"   # cada viernes al cierre
+permissions:
+  contents: write
+jobs:
+  descargar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install yfinance pandas
+      - run: python analisis/descargar_precios.py
+      - name: Guardar datos en el repositorio
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add analisis/datos/precios.csv
+          git diff --cached --quiet || git commit -m "Datos: precios actualizados de Yahoo Finance"
+          git pull --rebase origin main
+          git push
