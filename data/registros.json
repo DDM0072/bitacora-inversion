@@ -1,0 +1,206 @@
+{
+  "actualizado": "2026-12-15",
+  "registros": [
+    {
+      "id": "2026-12-walmart-dcf",
+      "titulo": "Walmart: entre precio justo y cara",
+      "tipo": "Tesis de inversión",
+      "estado": "activa",
+      "fecha": "2026-12",
+      "proxima_revision": "2027-02-28",
+      "horizonte": "5 años + perpetuidad",
+      "activos": ["WMT"],
+      "etiquetas": ["DCF", "Consumo básico", "Empresa piloto"],
+      "tesis": "A ~$127, Walmart cotiza entre su valor justo y caro: no es una compra urgente. El precio atractivo está alrededor de $100. Su papel sería de pieza estabilizadora en un portafolio diversificado.",
+      "confirma": [
+        "Crecimiento de ventas cerca de +4.8% anual y margen operativo que avanza hacia 4.6%",
+        "UPA creciendo ~7% anual (ventas + margen + recompras ~0.7%)",
+        "El precio corrige hacia la zona de ~$100 sin deterioro en fundamentales"
+      ],
+      "refuta": [
+        "El margen operativo se expande claramente por encima de 4.6% (publicidad, membresías, e-commerce rentable): la valuación base quedaría corta",
+        "El mercado sostiene una tasa de exigencia cercana a 7% de forma persistente, lo que justifica ~$124"
+      ],
+      "conclusion": "Valuación cerrada en primera versión. Pendiente: sustentar el supuesto de margen con investigación (fue un supuesto sin investigación previa) y revisar con los resultados del Q4 del año fiscal.",
+      "secciones": [
+        {
+          "titulo": "Supuestos del modelo",
+          "contenido": "| Supuesto | Valor | Sustento |\n|---|---|---|\n| Crecimiento de ventas | +4.8% anual, 5 años | — |\n| Margen operativo | 4.3% → 4.6% | **Supuesto sin investigación previa** |\n| Recompras | ~0.7% anual | — |\n| UPA resultante | ~7% anual | Ventas + margen + recompras |\n| Crecimiento a perpetuidad | 4.5% | ≈ crecimiento nominal de la economía |\n| Tasa de exigencia | 7–8% | CAPM con beta 0.53 → 7.65% |"
+        },
+        {
+          "titulo": "Valuación y sensibilidad",
+          "contenido": "| Tasa | Pesimista | Base | Optimista |\n|---|---|---|---|\n| 7.65% | ~$92 | ~$98 | ~$106 |\n| 7.0% | — | ~$124 | ~$134 |\n\nLa valuación es muy sensible a la tasa de exigencia: 65 pb mueven el caso base ~26%. Con perpetuidad de 4.5% y tasa de 7.0%, el diferencial es de solo 2.5 pp, por eso el valor terminal domina."
+        }
+      ],
+      "escenarios": [
+        { "nombre": "Pesimista", "descripcion": "Margen sin expansión; ~$92 a 7.65%.", "disparador": "Presión de precios / costos laborales" },
+        { "nombre": "Base", "descripcion": "Supuestos centrales; ~$98 a 7.65%, ~$124 a 7%.", "disparador": "Ejecución en línea con historia" },
+        { "nombre": "Optimista", "descripcion": "Mejor mezcla de negocio; ~$106 a 7.65%, ~$134 a 7%.", "disparador": "Publicidad y membresías ganan peso en utilidad" }
+      ],
+      "riesgos": [
+        { "riesgo": "Supuesto de margen sin sustento", "severidad": "alta", "mitigante": "Desagregar margen por segmento (EUA, Internacional, Sam's) y fuentes de ingreso de alto margen" },
+        { "riesgo": "Sensibilidad extrema a la tasa de exigencia", "severidad": "media", "mitigante": "Rango de tasas en vez de un solo punto" }
+      ],
+      "seguimiento": [
+        { "fecha": "2026-12", "titulo": "Planteamiento", "estimado": "Valor base ~$98–124 según tasa; precio ~$127", "real": "", "nota": "Primera versión del modelo." },
+        { "fecha": "2027-02", "titulo": "Resultados Q4 del año fiscal", "estimado": "Ventas ~+4.8%, margen camino a 4.6%", "real": "", "nota": "" }
+      ],
+      "retro": {
+        "fortalezas": ["Usó rango de escenarios y sensibilidad a la tasa en vez de un precio único", "Conectó la valuación con el rol en el portafolio (estabilizador)"],
+        "brechas": ["El supuesto de margen operativo, el más importante para el resultado, no tiene investigación detrás", "Falta el puente macro → sector: cómo el ciclo y el consumidor de EUA afectan el volumen y la mezcla de Walmart", "No hay catalizadores definidos con fecha"],
+        "sesgos": [],
+        "ajustes": ["Cuando una variable mueve la valuación más que todas las demás, investigarla antes de fijarla"]
+      }
+    },
+    {
+      "id": "2026-12-nucleo-portafolio",
+      "titulo": "Núcleo del portafolio: agregar un activo de crisis",
+      "tipo": "Portafolio",
+      "estado": "en revisión",
+      "fecha": "2026-12",
+      "proxima_revision": "2026-12-31",
+      "horizonte": "10+ años",
+      "activos": ["QQQ", "VIG", "VDE", "Bonos largos del Tesoro", "TIPS corto plazo"],
+      "etiquetas": ["Asignación de activos", "Correlaciones"],
+      "tesis": "Un núcleo con 80% en crecimiento y calidad (QQQ + VIG) y 20% de protección (bonos largos, TIPS de corto plazo y VDE) reduce la caída del portafolio en crisis sin renunciar demasiado al crecimiento en años buenos.",
+      "confirma": [
+        "Correlación QQQ–VIG entre 0.4 y 0.6",
+        "En recesiones tipo COVID los bonos largos del Tesoro suben mientras QQQ cae",
+        "En episodios inflacionarios VDE y los TIPS amortiguan mientras los bonos largos caen junto con QQQ"
+      ],
+      "refuta": [
+        "La caída máxima del esquema propuesto no mejora de forma relevante frente al portafolio actual",
+        "El costo en rendimiento en años buenos resulta mayor que lo que está dispuesto a ceder"
+      ],
+      "conclusion": "Esquema tentativo: QQQ 60%, VIG 20%, bonos largos 10%, TIPS corto plazo 5%, VDE 5%, construido solo con aportaciones. Pendiente correr el análisis con datos (analisis_nucleo.py) antes de hacerlo definitivo.",
+      "secciones": [
+        {
+          "titulo": "Rol de cada activo",
+          "contenido": "- **QQQ**: herramienta de largo plazo enfocada en crecimiento, aceptando mayor volatilidad y de bajo mantenimiento. Dejó de hacer su trabajo si las utilidades crecen al ritmo de la economía (~4.5% nominal) o menos durante ~2 años seguidos.\n- **VIG**: ancla de calidad que amortigua la volatilidad de QQQ; se acepta que su correlación no será cero.\n- **Bonos largos del Tesoro**: protección en recesión.\n- **TIPS de corto plazo**: protección ante inflación sin tanta sensibilidad a tasas.\n- **VDE**: protección contra inflación vía energía.\n- **Oro**: descartado por improductivo."
+        },
+        {
+          "titulo": "Criterio de decisión",
+          "contenido": "Minimizar pérdidas en crisis, no maximizar rendimiento en todo escenario. Como no se puede adivinar el tipo de crisis (recesión vs. inflación), la protección se reparte. Prioridad declarada: le dolería más crecer menos en años buenos que caer más en una crisis, por eso la protección se limita a ~20%."
+        }
+      ],
+      "escenarios": [
+        { "nombre": "Recesión deflacionaria", "descripcion": "QQQ y VIG caen; bonos largos suben y compensan parte.", "disparador": "Desempleo al alza, recortes agresivos de tasas" },
+        { "nombre": "Shock inflacionario", "descripcion": "Bonos largos caen junto con QQQ; VDE y TIPS amortiguan.", "disparador": "Inflación subyacente acelerándose, tasas al alza" },
+        { "nombre": "Expansión", "descripcion": "La protección resta rendimiento; QQQ y VIG cargan el resultado.", "disparador": "Crecimiento sólido con inflación estable" }
+      ],
+      "riesgos": [
+        { "riesgo": "Hipótesis de correlaciones sin validar con datos", "severidad": "alta", "mitigante": "Correr analisis_nucleo.py en local (Claude Code) por régimen: calma, inflación, recesión" },
+        { "riesgo": "20% de protección puede ser poco para cubrir una crisis profunda", "severidad": "media", "mitigante": "Comparar caída máxima histórica del esquema vs. actual" }
+      ],
+      "seguimiento": [
+        { "fecha": "2026-12", "titulo": "Hipótesis antes de ver datos", "estimado": "Correlación QQQ–VIG 0.4–0.6; bonos largos inversos a QQQ en calma y recesión, pero no en inflación", "real": "", "nota": "Yahoo Finance bloqueado en el entorno de Claude; correr en local." }
+      ],
+      "retro": {
+        "fortalezas": ["Formuló hipótesis antes de ver los datos", "Definió el rol de cada activo y la señal de que dejó de cumplirlo"],
+        "brechas": ["La asignación tentativa aún no tiene números de caída máxima y rendimiento por régimen"],
+        "sesgos": ["Reconoció que estaba 'casado' con maximizar rendimiento en todo escenario"],
+        "ajustes": ["Un activo se conserva mientras siga haciendo el trabajo para el que se 'contrató'"]
+      }
+    },
+    {
+      "id": "2026-11-fed-diciembre",
+      "titulo": "Fed en la reunión del 8–9 de diciembre",
+      "tipo": "Macro / hipótesis",
+      "estado": "en revisión",
+      "fecha": "2026-11",
+      "proxima_revision": "2026-12-15",
+      "horizonte": "1 mes",
+      "activos": [],
+      "etiquetas": ["Fed", "Tasas", "Sectores GICS"],
+      "tesis": "Escenario base: la Fed mantiene las tasas en la reunión del 8–9 de diciembre de 2026. Alterno: las sube.",
+      "confirma": ["Decisión de mantener en el comunicado del 9 de diciembre"],
+      "refuta": ["Alza (o recorte) de tasas en esa reunión"],
+      "conclusion": "La reunión ya ocurrió. Pendiente: registrar el resultado real y evaluar la lectura de sectores.",
+      "secciones": [
+        {
+          "titulo": "Transmisión a sectores",
+          "contenido": "Sectores que identificó como más afectados ante un alza: **tecnología**, **bienes raíces** y **servicios públicos**.\n\nPendiente de explicitar el mecanismo de cada uno (duración de flujos, apalancamiento, sustitución contra bonos) y el rezago esperado."
+        }
+      ],
+      "escenarios": [
+        { "nombre": "Base: mantiene", "descripcion": "Sin cambios en tasa; atención en el tono y las proyecciones.", "disparador": "" },
+        { "nombre": "Alterno: sube", "descripcion": "Presión en tecnología, bienes raíces y servicios públicos.", "disparador": "Inflación subyacente más persistente" }
+      ],
+      "riesgos": [],
+      "seguimiento": [
+        { "fecha": "2026-11", "titulo": "Planteamiento", "estimado": "Mantiene", "real": "", "nota": "" },
+        { "fecha": "2026-12-09", "titulo": "Decisión de la Fed", "estimado": "Mantiene", "real": "", "nota": "Por registrar: decisión, tono y reacción de los tres sectores señalados." }
+      ],
+      "retro": { "fortalezas": [], "brechas": ["Falta mecanismo y rezago explícitos por sector"], "sesgos": [], "ajustes": [] }
+    },
+    {
+      "id": "2026-11-inflacion-gasolina",
+      "titulo": "La gasolina ya pasó a la inflación subyacente",
+      "tipo": "Macro / hipótesis",
+      "estado": "activa",
+      "fecha": "2026-11",
+      "proxima_revision": "2027-01-15",
+      "horizonte": "3–6 meses",
+      "activos": [],
+      "etiquetas": ["Inflación", "EUA"],
+      "tesis": "El golpe de la gasolina ya se trasladó a la inflación subyacente de EUA: los productores están pasando sus costos al consumidor.",
+      "confirma": ["Core CPI acelerándose en los meses siguientes", "Inflación al productor que se transmite con rezago a bienes y servicios subyacentes"],
+      "refuta": ["Core CPI estable o desacelerando pese al alza de energía"],
+      "conclusion": "Hipótesis planteada; pendiente definir umbrales numéricos y revisar con los próximos datos de inflación.",
+      "secciones": [],
+      "escenarios": [],
+      "riesgos": [],
+      "seguimiento": [
+        { "fecha": "2026-11", "titulo": "Planteamiento", "estimado": "Traspaso de energía a subyacente", "real": "", "nota": "" }
+      ],
+      "retro": { "fortalezas": [], "brechas": ["Falta umbral cuantitativo que confirme o refute (¿cuánto y en cuántos meses?)"], "sesgos": [], "ajustes": [] }
+    },
+    {
+      "id": "2026-09-consumidor-moderacion",
+      "titulo": "Consumidor de EUA en moderación incipiente",
+      "tipo": "Macro / hipótesis",
+      "estado": "activa",
+      "fecha": "2026-09",
+      "proxima_revision": "2027-01-31",
+      "horizonte": "12 meses (a sep-2027)",
+      "activos": [],
+      "etiquetas": ["Ciclo económico", "Consumo", "Industria"],
+      "tesis": "En los próximos 12 meses el consumidor de EUA entra en moderación incipiente —el salario real sigue positivo pero con margen decreciente—, mientras el sector industrial se mantiene sólido sin señales de nueva expansión.",
+      "confirma": ["Margen de salario real (Avg Hourly Earnings YoY − Core CPI YoY) positivo pero estrechándose mes a mes desde +0.62 pp (jul-26)"],
+      "refuta": ["El margen deja de estrecharse: se estabiliza o se amplía por 2+ meses consecutivos", "Alerta (más severo, no es la tesis): el margen cruza a negativo"],
+      "conclusion": "Pasos 1 y 2 cerrados. Pendientes: condiciones de confirmación de la pierna industrial y zona de ambigüedad para capacity utilization.",
+      "secciones": [
+        {
+          "titulo": "Contexto del sistema macro",
+          "contenido": "- Índice de difusión: 62%\n- Probabilidad de recesión 12m (fuera de muestra): 19.1% → régimen **Bajo** (a 0.9 pp del umbral de 20%)\n- AUC 0.646, Brier 0.153: discriminación moderada; no tratar el 19.1% como precisión alta."
+        },
+        {
+          "titulo": "Evidencia — pierna consumidor",
+          "contenido": "| Indicador | Reciente | Hace ~3m | Más antiguo |\n|---|---|---|---|\n| Retail Sales MoM | -0.58% (jul-26) | +0.67% | +0.07% (sep-25) |\n| Real Personal Income | 16,614.7 | 16,522.0 | 16,720.7 |\n| Core CPI YoY | 2.47% | 2.74% | 3.02% |\n| Avg Hourly Earnings YoY | 3.09% | 3.57% | 3.85% |\n| **Margen salario real** | **+0.62 pp** | +0.83 pp | +0.83 pp |\n| Savings rate | 3.0% | 2.9% | 4.3% |\n| Initial claims (prom.) | 205,800 | 211,600 | 226,750 |\n\nDiscrepancia sin resolver: el ingreso personal real cayó en la ventana mientras el margen de salario real siguió positivo (¿horas, composición del empleo, ingreso no laboral?)."
+        },
+        {
+          "titulo": "Evidencia — pierna industrial",
+          "contenido": "| Indicador | Reciente | Hace ~3m | Más antiguo |\n|---|---|---|---|\n| Capacity Utilization | 76.29% (máx. 12m) | 76.14% | 76.05% |\n| High Yield Spread | 2.66 | 2.73 | 2.92 |\n\nNarrativa sin serie propia: riesgo geopolítico (Ormuz/Irán → shock de oferta de petróleo) y déficit fiscal de EUA (→ prima por plazo)."
+        }
+      ],
+      "escenarios": [
+        { "nombre": "Base: moderación", "descripcion": "Margen de salario real positivo pero estrechándose.", "disparador": "" },
+        { "nombre": "Alerta: deterioro", "descripcion": "El margen cruza a negativo.", "disparador": "Inflación repunta o salarios se desaceleran más rápido" },
+        { "nombre": "Refutación", "descripcion": "El margen se estabiliza o amplía 2+ meses.", "disparador": "" }
+      ],
+      "riesgos": [
+        { "riesgo": "Se usa Core CPI, no PCE (objetivo de la Fed)", "severidad": "baja", "mitigante": "Agregar PCE al pipeline" },
+        { "riesgo": "Retail Sales es muy ruidosa mes a mes", "severidad": "media", "mitigante": "Leer en promedio de 3 meses" }
+      ],
+      "seguimiento": [
+        { "fecha": "2026-09", "titulo": "Planteamiento con datos a jul/ago-26", "estimado": "Margen positivo y estrechándose", "real": "+0.62 pp (jul-26)", "nota": "" }
+      ],
+      "retro": {
+        "fortalezas": ["Distinguió nivel de momentum, el error de la versión anterior", "Cada indicador con mecanismo y rezago"],
+        "brechas": ["Pierna industrial sin condiciones de confirmación"],
+        "sesgos": [],
+        "ajustes": ["No confundir nivel con momentum al formular condiciones de refutación"]
+      }
+    }
+  ]
+}

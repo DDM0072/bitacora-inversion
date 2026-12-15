@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bitácora de inversión</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/marked@12/marked.min.js"></script>
+</head>
+<body>
+<div id="gate" class="gate">
+  <form id="gate-form" class="gate-card">
+    <div class="brand-mark">B</div>
+    <h1>Bitácora de inversión</h1>
+    <p>Tesis, hipótesis y lecciones</p>
+    <input id="gate-pass" type="password" placeholder="Contraseña" autocomplete="current-password" autofocus>
+    <button type="submit">Entrar</button>
+    <p id="gate-error" class="gate-error" hidden>Contraseña incorrecta</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <header class="topbar">
+    <a href="#/" class="brand"><span class="brand-mark sm">B</span> Bitácora de inversión</a>
+    <nav>
+      <a href="#/" data-nav="registros">Registros</a>
+      <a href="#/lecciones" data-nav="lecciones">Lecciones</a>
+    </nav>
+  </header>
+  <main id="view"></main>
+  <footer class="foot">Actualizado <span id="updated"></span></footer>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
