@@ -1,47 +1,38 @@
-# Bitácora de inversión — reglas para Claude
+# Bitácora de inversión
 
-Sitio estático (GitHub Pages) donde Daniel registra sus tesis de inversión y cómo se comparan con lo que ocurrió. Claude hace la captura; Daniel lo consulta desde el celular o la compu.
+Sitio estático (GitHub Pages) con las tesis de Daniel: qué pasaba, a qué tesis llegó y con qué información, qué la confirmaba o refutaba, qué ocurrió y qué pudo pronosticar mejor. Claude captura; Daniel consulta.
 
-**Propósito:** saber qué estaba pasando, a qué tesis llegó y con qué información, qué la confirmaba o refutaba, qué ocurrió y qué pudo haber pronosticado mejor. **No** es un registro de cada cambio de trabajo.
+## Regla permanente: todo esbelto
+Código, datos, este archivo y cualquier log se mantienen mínimos. Antes de cerrar cada cambio: eliminar lo que ya no se usa o dejó de ser vigente, no duplicar información entre archivos, y preferir editar a agregar.
 
 ## Archivos
 - `data/registros.json` — único lugar de los datos (lista `tesis`).
-- `index.html`, `app.js`, `styles.css`, `marked.min.js` — el sitio. No tocar salvo que Daniel pida cambios de diseño. Si se cambian, subir el número `?v=` en `index.html`.
-- `analisis/` — scripts y datos de apoyo (p. ej. descarga semanal de precios con GitHub Actions).
-- Contraseña: `PASS_HASH` en `app.js` (SHA-256).
+- `index.html`, `app.js`, `styles.css`, `marked.min.js` — el sitio; tocar solo si Daniel pide cambios. Al cambiarlos, subir `?v=` en `index.html`.
+- `analisis/` — scripts y datos de apoyo (precios semanales vía GitHub Actions; hacer `git pull` antes de `push`).
+- Contraseña: `PASS_HASH` (SHA-256) en `app.js`.
 
-## Una tesis = 6 partes
+## Una tesis
 ```json
 {
-  "id": "AAAA-MM-tema-corto",
-  "titulo": "Frase corta",
-  "fecha": "AAAA-MM",
+  "id": "AAAA-MM-tema", "titulo": "", "fecha": "AAAA-MM", "horizonte": "", "proxima_revision": "AAAA-MM-DD", "activos": [],
   "estado": "abierta | confirmada | refutada | mixta",
-  "horizonte": "texto",
-  "proxima_revision": "AAAA-MM-DD",
-  "activos": ["TICKER"],
-  "contexto": "1. Markdown: qué pasaba (mercado, macro, situación) y con qué información se contaba. Se escribe al plantearla y NO se edita después.",
-  "tesis": "2. La conclusión, falsable",
-  "evidencia": ["2. Con qué información se llegó a ella"],
+  "contexto": "Markdown. Qué pasaba y con qué información se contaba. Se congela al plantearla.",
+  "tesis": "Conclusión falsable", "evidencia": ["Con qué información se llegó"],
   "elementos": [
-    { "id": "c1", "tipo": "confirma", "texto": "...", "umbral": "opcional", "estado": "pendiente | cumplido | no cumplido" },
-    { "id": "r1", "tipo": "refuta",   "texto": "...", "umbral": "opcional", "estado": "pendiente | activado | descartado" }
+    { "id": "c1", "tipo": "confirma", "texto": "", "umbral": "", "estado": "pendiente | cumplido | no cumplido" },
+    { "id": "r1", "tipo": "refuta",   "texto": "", "umbral": "", "estado": "pendiente | activado | descartado" }
   ],
-  "evolucion": [ { "fecha": "AAAA-MM-DD", "hecho": "4. Qué ocurrió", "elemento": "c1", "efecto": "confirma | refuta" } ],
-  "resultado": null,
-  "autoevaluacion": null,
-  "anexos": [ { "titulo": "...", "contenido": "Markdown: datos, tablas o análisis de apoyo" } ]
+  "evolucion": [ { "fecha": "", "hecho": "", "elemento": "c1", "efecto": "confirma | refuta" } ],
+  "resultado": null,        // al cerrar: { "fecha": "", "que_paso": "Markdown" }
+  "autoevaluacion": null,   // al cerrar: { "mejor_pronostico": [], "se_escapo": [], "ajustes": [] }
+  "anexos": []              // opcional: [{ "titulo": "", "contenido": "Markdown" }]
 }
 ```
-Al cerrar: `"resultado": { "fecha": "...", "que_paso": "Markdown" }` y
-`"autoevaluacion": { "mejor_pronostico": [], "se_escapo": [], "ajustes": [] }`, y `estado` pasa a confirmada / refutada / mixta.
 
 ## Reglas de captura
-1. **Solo se registran tesis reales que Daniel trabajó.** No crear tesis a partir de la memoria ni "de relleno".
-2. **Contexto congelado:** se escribe al plantear la tesis y no se reescribe. Si la tesis cambia de fondo, es una tesis nueva (cerrar la anterior con su autoevaluación).
-3. **Evolución = solo hechos que confirman o refutan** un elemento. Avances de trabajo, ajustes de redacción o pasos intermedios no se registran.
-4. Al registrar un hecho, actualizar el `estado` del elemento afectado.
-5. **Antes de llenar `resultado` y `autoevaluacion`, pedir a Daniel que diga primero qué ocurrió y qué se le escapó** (Fase 4). No inventar autoevaluación.
-6. Material profundo (datos, modelos, tablas) va en `anexos`, no en la tesis.
-7. Actualizar `"actualizado"` en cada cambio. No guardar montos de patrimonio ni datos sensibles: el repositorio es público.
-8. Commits en español y descriptivos.
+1. Solo tesis reales que Daniel trabajó; nada de relleno.
+2. El contexto no se reescribe. Si la tesis cambia de fondo, se cierra y se abre otra.
+3. `evolucion` solo lleva hechos que confirman o refutan un elemento; actualizar el `estado` de ese elemento.
+4. Antes de llenar `resultado` y `autoevaluacion`, Daniel dice primero qué ocurrió y qué se le escapó.
+5. Datos y análisis de apoyo van en `anexos`.
+6. Actualizar `"actualizado"`. Sin montos de patrimonio ni datos sensibles (repositorio público). Commits en español.

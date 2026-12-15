@@ -178,7 +178,7 @@ function renderThesis(id) {
       ${evo.length ? `<div class="timeline">${evo.map(ev => {
         const e = byId[ev.elemento];
         const pos = ev.efecto === "confirma";
-        return `<div class="tl ${pos ? "pos" : "negv"}"><div class="date">${fmt(ev.fecha)}</div>
+        return `<div class="tl ${pos ? "tl-ok" : "tl-no"}"><div class="date">${fmt(ev.fecha)}</div>
           <p>${esc(ev.hecho)}</p>
           ${e ? `<div class="tl-link"><span class="st st-${pos ? "ok" : "no"}">${pos ? "✓ Confirma" : "✗ Refuta"}</span> ${esc(e.id)} · ${esc(e.texto)}</div>` : ""}</div>`;
       }).join("")}</div>` : `<p class="muted">Todavía no hay hechos que confirmen o refuten esta tesis.</p>`}
