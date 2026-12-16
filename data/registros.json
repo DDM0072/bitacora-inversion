@@ -2,13 +2,88 @@
   "actualizado": "2026-12-15",
   "tesis": [
     {
+      "id": "2026-12-costco-vs-qqq",
+      "titulo": "Costco rinde menos que QQQ a cinco años",
+      "fecha": "2026-12",
+      "horizonte": "5 años (a dic-2031)",
+      "proxima_revision": "2027-12-15",
+      "activos": [
+        "COST",
+        "QQQ"
+      ],
+      "estado": "abierta",
+      "contexto": "Costco cotiza en ~$1,049, ~48 veces su utilidad pasada. Exigencia por CAPM ~9.1% (beta 0.82). QQQ promete ~10% anual a cinco años en el escenario base (crecimiento de 10% y múltiplo constante). La pregunta: ¿a este precio, Costco le gana a QQQ como pieza extra del portafolio?",
+      "tesis": "Al precio de hoy, Costco rinde menos que QQQ en los próximos cinco años: su utilidad por acción crecerá ~12% anual, menos que el ~14% que pide el precio, y el mercado pagará un múltiplo menor a 48 veces. Atractiva cerca de $900 o menos.",
+      "evidencia": [
+        "DCF inverso (9.1% exigido, perpetuidad 4.5%): el precio pide ~14% anual de crecimiento de la utilidad por acción durante 10 años.",
+        "Escenario base: ventas 9% y margen +1 décima por año → utilidad ~12% anual → valor ~$897 (cara, ~17% arriba).",
+        "Historia: utilidad por acción ~12–13% anual en la última década (de memoria, por verificar)."
+      ],
+      "elementos": [
+        {
+          "id": "c1",
+          "tipo": "confirma",
+          "texto": "La utilidad por acción crece menos de lo que pide el precio",
+          "umbral": "Promedio anual < 14%",
+          "estado": "pendiente"
+        },
+        {
+          "id": "c2",
+          "tipo": "confirma",
+          "texto": "El múltiplo baja",
+          "umbral": "P/U por debajo de 48x en la revisión",
+          "estado": "pendiente"
+        },
+        {
+          "id": "c3",
+          "tipo": "confirma",
+          "texto": "Rendimiento total de COST menor que el de QQQ",
+          "umbral": "Acumulado a dic-2031",
+          "estado": "pendiente"
+        },
+        {
+          "id": "r1",
+          "tipo": "refuta",
+          "texto": "La utilidad crece al ritmo que pide el precio",
+          "umbral": "≥ 14% anual dos años seguidos",
+          "estado": "pendiente"
+        },
+        {
+          "id": "r2",
+          "tipo": "refuta",
+          "texto": "El múltiplo se sostiene con crecimiento sano",
+          "umbral": "P/U ≥ 48x con utilidad ≥ 12% anual",
+          "estado": "pendiente"
+        }
+      ],
+      "evolucion": [],
+      "resultado": null,
+      "autoevaluacion": null,
+      "anexos": [
+        {
+          "titulo": "Sensibilidad al múltiplo de salida (utilidad +12% anual, 5 años)",
+          "contenido": "| Múltiplo en 2031 | Rendimiento anual aprox. | Contra QQQ (~10%) |\n|---|---|---|\n| 48x (igual) | ~12.5% | Le gana |\n| 40x | ~8.5% | Se queda corta |\n\nLa tesis depende de que el múltiplo baje; Daniel cree que baja, sin cifra todavía."
+        },
+        {
+          "titulo": "Escenarios a 10 años (después 4.5%)",
+          "contenido": "- Pesimista: ventas 7%, margen igual → ~$607.\n- Base: ventas 9%, margen +1 décima/año, utilidad ~12% → ~$897.\n- Optimista: ventas 10%, margen +2 décimas/año, utilidad ~16% → ~$1,226."
+        }
+      ]
+    },
+    {
       "id": "2026-12-nucleo-portafolio",
       "titulo": "Núcleo del portafolio con 20% de protección para crisis",
       "fecha": "2026-12",
       "estado": "abierta",
       "horizonte": "10+ años; validación con datos históricos en dic-2026",
       "proxima_revision": "2026-12-31",
-      "activos": ["QQQ", "VIG", "TLT", "VTIP", "VDE"],
+      "activos": [
+        "QQQ",
+        "VIG",
+        "TLT",
+        "VTIP",
+        "VDE"
+      ],
       "contexto": "- **Mercado:** el Nasdaq venía de una corrección en noviembre; no había intención de vender.\n- **Portafolio de partida:** ~60% QQQ, 30% VIG, 10% VDE. Largo plazo, rebalanceo solo con aportaciones (sin vender, por comisiones e impuestos). Aportaciones pausadas en diciembre para reforzar la reserva de corto plazo.\n- **Cómo se llegó aquí:** primero se definió el trabajo de cada activo (QQQ = crecimiento con volatilidad aceptada; VIG = ancla de calidad). Faltaba un activo al cual recurrir cuando todo cae. El criterio cambió de *maximizar rendimiento en todo escenario* a *minimizar pérdidas en crisis*. El oro se descartó por improductivo; se mantuvo VDE contra inflación y se agregaron bonos largos (recesión) y TIPS de corto plazo (inflación).\n- **Información disponible:** solo razonamiento y memoria de episodios (COVID 2020, inflación 2022). Sin datos procesados: Yahoo Finance estaba bloqueado en el entorno de Claude.",
       "tesis": "Un núcleo de QQQ 60%, VIG 20%, bonos largos del Tesoro 10%, TIPS de corto plazo 5% y VDE 5% reduce de forma relevante la caída del portafolio en crisis, sin ceder demasiado crecimiento en años buenos.",
       "evidencia": [
@@ -17,11 +92,38 @@
         "Como no se puede anticipar el tipo de crisis, la protección se reparte entre ambos regímenes"
       ],
       "elementos": [
-        { "id": "c1", "tipo": "confirma", "texto": "Correlación QQQ–VIG entre 0.4 y 0.6", "estado": "pendiente" },
-        { "id": "c2", "tipo": "confirma", "texto": "En recesión (2008, 2020) los bonos largos suben mientras QQQ cae", "estado": "pendiente" },
-        { "id": "c3", "tipo": "confirma", "texto": "En inflación (2022) VDE y TIPS amortiguan mientras los bonos largos caen con QQQ", "estado": "pendiente" },
-        { "id": "r1", "tipo": "refuta", "texto": "La caída máxima del esquema no mejora de forma relevante frente al portafolio de partida (60/30/10)", "umbral": "Por definir: ¿cuántos puntos de caída máxima son 'relevantes'?", "estado": "pendiente" },
-        { "id": "r2", "tipo": "refuta", "texto": "El rendimiento cedido en años buenos es mayor al que está dispuesto a aceptar", "umbral": "Por definir", "estado": "pendiente" }
+        {
+          "id": "c1",
+          "tipo": "confirma",
+          "texto": "Correlación QQQ–VIG entre 0.4 y 0.6",
+          "estado": "pendiente"
+        },
+        {
+          "id": "c2",
+          "tipo": "confirma",
+          "texto": "En recesión (2008, 2020) los bonos largos suben mientras QQQ cae",
+          "estado": "pendiente"
+        },
+        {
+          "id": "c3",
+          "tipo": "confirma",
+          "texto": "En inflación (2022) VDE y TIPS amortiguan mientras los bonos largos caen con QQQ",
+          "estado": "pendiente"
+        },
+        {
+          "id": "r1",
+          "tipo": "refuta",
+          "texto": "La caída máxima del esquema no mejora de forma relevante frente al portafolio de partida (60/30/10)",
+          "umbral": "Por definir: ¿cuántos puntos de caída máxima son 'relevantes'?",
+          "estado": "pendiente"
+        },
+        {
+          "id": "r2",
+          "tipo": "refuta",
+          "texto": "El rendimiento cedido en años buenos es mayor al que está dispuesto a aceptar",
+          "umbral": "Por definir",
+          "estado": "pendiente"
+        }
       ],
       "evolucion": [],
       "resultado": null,
