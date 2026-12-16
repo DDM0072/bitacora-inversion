@@ -142,18 +142,18 @@ function renderThesis(id) {
 
   $("#view").innerHTML = `
     <a class="back" href="#/">← Tesis</a>
-    <header class="thead">
+    <header class="thead"><div>
       <div class="tcard-top"><span class="v v-${t.estado}">${VEREDICTO[t.estado] || esc(t.estado)}</span>
         <span class="muted">${(t.activos || []).map(esc).join(" · ")}</span></div>
       <h1>${esc(t.titulo)}</h1>
-      <div class="score big"><span class="dots">${dots(t)}</span><span>${scoreLine(t)}</span></div>
+      <div class="score big"><span class="dots">${dots(t)}</span><span>${scoreLine(t)}</span></div></div>
       <div class="facts">
         <div><span>Planteada</span>${fmt(t.fecha)}</div>
         <div><span>Horizonte</span>${esc(t.horizonte || "—")}</div>
         ${isOpen(t) ? `<div class="${overdue(t) ? "neg" : ""}"><span>Próxima revisión</span>${fmt(t.proxima_revision)}</div>` : ""}
       </div>
     </header>
-
+    <div class="tgrid">
     <section class="part">
       <div class="part-h"><span class="n">1</span><h2>Contexto</h2><small>al plantearla · ${fmt(t.fecha)}</small></div>
       <div class="md">${md(t.contexto)}</div>
@@ -199,7 +199,15 @@ function renderThesis(id) {
         : `<p class="muted">Se completa al cerrar la tesis: qué pude haber pronosticado mejor y qué se escapó de mi visión.</p>`}
     </section>
 
-    ${(t.anexos || []).map(a => `<details class="sec"><summary>${esc(a.titulo)}<small>anexo</small></summary><div class="sec-body md">${md(a.contenido)}</div></details>`).join("")}`;
+    ${(t.anexos || []).map(a => `<details class="sec"><summary>${esc(a.titulo)}<small>anexo</small></summary><div class="sec-body md">${md(a.contenido)}</div></details>`).join("")}
+    </div>`;
+  // Escritorio: dos columnas independientes (1·3 | 2·4); en celular se conserva el orden 1–6.
+  const g = $(".tgrid"), p = [...g.querySelectorAll(":scope > .part")];
+  p.forEach((el, i) => el.style.order = i + 1);
+  const L = document.createElement("div"), R = document.createElement("div");
+  L.className = R.className = "col";
+  L.append(p[0], p[2]); R.append(p[1], p[3]);
+  g.prepend(L, R);
 }
 
 // ---------- Calibración ----------

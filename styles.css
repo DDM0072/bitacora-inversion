@@ -32,14 +32,14 @@ h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.015em}
 .brand-mark.sm{width:28px;height:28px;font-size:.95rem;border-radius:7px;margin:0;background:#fff;color:var(--primary)}
 
 /* Estructura */
-.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 max(16px,calc((100vw - 960px)/2));background:var(--primary);color:#fff}
+.topbar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;height:56px;padding:0 max(16px,calc((100vw - 1280px)/2));background:var(--primary);color:#fff}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700}
 .right,.topbar nav{display:flex;align-items:center;height:100%}
 .topbar nav a{display:flex;align-items:center;height:100%;padding:0 14px;text-decoration:none;color:rgba(255,255,255,.72);font-size:.92rem;border-bottom:3px solid transparent}
 .topbar nav a.on{color:#fff;border-bottom-color:#fff}
 .theme-btn{display:grid;place-items:center;width:36px;height:36px;margin-left:6px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;cursor:pointer}
 .gate .theme-btn{position:fixed;top:14px;right:14px}
-main{max-width:960px;margin:0 auto;padding:28px 16px 56px}
+main{max-width:1280px;margin:0 auto;padding:28px 16px 56px}
 .foot{text-align:center;color:var(--muted);font-size:.8rem;padding-bottom:32px}
 .hero h1{font-size:clamp(1.5rem,3.6vw,1.95rem)}
 .hero p{margin:4px 0 0;color:var(--muted)}
@@ -58,7 +58,7 @@ main{max-width:960px;margin:0 auto;padding:28px 16px 56px}
 /* Inicio */
 .group{display:flex;gap:8px;align-items:center;margin:26px 0 10px;font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .group span{background:var(--accent-soft);color:var(--ink-2);border-radius:6px;padding:1px 8px}
-.list{display:flex;flex-direction:column;gap:12px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(360px,100%),1fr));gap:14px}
 .tcard{display:block;padding:16px 18px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius);box-shadow:var(--shadow)}
 .tcard:hover{border-color:var(--accent)}
 .tcard.due{border-left-color:var(--bad)}
@@ -73,7 +73,13 @@ main{max-width:960px;margin:0 auto;padding:28px 16px 56px}
 
 /* Tesis */
 .back{display:inline-block;margin-bottom:14px;color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:500}
+.thead{display:grid;grid-template-columns:1fr auto;gap:12px 32px;align-items:end;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .thead h1{font-size:clamp(1.4rem,3.4vw,1.85rem);line-height:1.25;margin:10px 0 8px}
+.thead .facts{margin:0;padding:0;border:0}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;align-items:start}
+.col{display:flex;flex-direction:column;gap:14px}
+.tgrid .part{margin:0}
+.tgrid details.sec{grid-column:1/-1;margin:0;order:9}
 .facts{display:flex;flex-wrap:wrap;gap:22px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:.9rem;font-weight:500}
 .facts span{display:block;font-size:.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;font-weight:700}
 .part{margin-top:14px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
@@ -120,6 +126,7 @@ details.sec>summary small{margin-left:auto;color:var(--muted);font-weight:500;fo
 a.lesson{display:block;margin-bottom:10px;padding:14px 18px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius)}
 a.lesson ul{margin:4px 0 8px;padding-left:20px}
 
-@media (max-width:720px){.ae{grid-template-columns:1fr}}
+@media (max-width:900px){.tgrid,.thead{grid-template-columns:1fr}.col{display:contents}}
+@media (max-width:1100px){.tgrid .ae{grid-template-columns:1fr}}
 @media (max-width:560px){.el{grid-template-columns:28px 1fr}.el .st{grid-column:2;justify-self:start}.crow{grid-template-columns:auto 1fr}.crow .nowrap{display:none}.cal{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:480px){.brand-text{display:none}.topbar{padding:0 10px}.topbar nav a{padding:0 10px}}
