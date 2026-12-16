@@ -1,6 +1,69 @@
 {
-  "actualizado": "2026-12-15",
+  "actualizado": "2026-12-16",
   "tesis": [
+    {
+      "id": "2026-12-contagio-credito-centros-datos",
+      "titulo": "Estrés de crédito por centros de datos: de Oracle a los grandes",
+      "fecha": "2026-12",
+      "horizonte": "3 meses (a mar-2027)",
+      "proxima_revision": "2027-03-16",
+      "activos": [
+        "ORCL",
+        "CRWV",
+        "MSFT",
+        "GOOGL",
+        "AMZN",
+        "META"
+      ],
+      "estado": "abierta",
+      "contexto": "- **Mercado:** desde octubre caen QQQ, S&P 500 y VIG. El bono a 10 años sube: parecido a 2022 (compresión de múltiplo), no necesariamente deterioro del negocio.\n- **Crédito:** el spread de alto rendimiento (ICE BofA, FRED) llegó a 3.85% el 14-dic-2026, máximo de 52 semanas (3.23% hace un mes, 2.91% hace un año). Ya no es solo tasas: hay algo de estrés de crédito, aunque el nivel sigue moderado.\n- **Pregunta:** muchas empresas que gastan en centros de datos lo financian con deuda; se dice que su flujo libre las mantiene sanas. La hipótesis es sobre los que gastan, no sobre los que les venden (semiconductores).\n- **Lectura por empresa (dic-2026):** Microsoft, Alphabet, Amazon y Meta sin brecha: spreads en o debajo del índice AA, aunque ya pesan ~1/3 de ese índice. Oracle (BBB-) con CDS a 5 años en récord de ~385 pb el 4-dic (el doble en tres meses), ~2.6 pts sobre el índice BBB (1.21%). CoreWeave en estrés: notas 2031 de 744 a 1,346 pb (28-sep a 25-nov), casi 10 pts sobre alto rendimiento.\n- **Decisión:** usar a Oracle como indicador de estrés y de transmisión hacia los grandes. Umbrales numéricos aún sin definir; por ahora solo dirección.",
+      "tesis": "El estrés de crédito por el gasto en centros de datos empieza en los que más dependen de deuda y se transmite a los grandes: a marzo de 2027 el spread de Oracle se abre más y los spreads de Microsoft, Alphabet, Amazon y Meta se separan del índice AA.",
+      "evidencia": [
+        "Spread de alto rendimiento en máximo de 52 semanas (3.85%, 14-dic-2026), con el bono a 10 años al alza",
+        "CDS de Oracle a 5 años en récord (~385 pb, 4-dic-2026), el doble en tres meses",
+        "CoreWeave ~10 pts sobre el índice de alto rendimiento",
+        "Los cuatro grandes aún en o debajo del índice AA"
+      ],
+      "elementos": [
+        {
+          "id": "c1",
+          "tipo": "confirma",
+          "texto": "El spread de Oracle se abre más",
+          "umbral": "CDS 5 años arriba de ~385 pb y brecha sobre el índice BBB mayor a ~2.6 pts (cifra exacta por definir)",
+          "estado": "pendiente"
+        },
+        {
+          "id": "c2",
+          "tipo": "confirma",
+          "texto": "Los grandes se separan del índice AA",
+          "umbral": "Spreads de MSFT, GOOGL, AMZN o META por encima del índice AA",
+          "estado": "pendiente"
+        },
+        {
+          "id": "r1",
+          "tipo": "refuta",
+          "texto": "Oracle se estabiliza o cierra su spread",
+          "umbral": "CDS 5 años por debajo de ~385 pb en la revisión",
+          "estado": "pendiente"
+        },
+        {
+          "id": "r2",
+          "tipo": "refuta",
+          "texto": "No hay transmisión: Oracle se abre pero los grandes siguen en o debajo del AA",
+          "umbral": "En la revisión",
+          "estado": "pendiente"
+        }
+      ],
+      "evolucion": [],
+      "resultado": null,
+      "autoevaluacion": null,
+      "anexos": [
+        {
+          "titulo": "Notas de medición",
+          "contenido": "- El CDS no es lo mismo que el spread del bono, y las coberturas de bancos e inversionistas pueden inflarlo por encima del riesgo real de impago.\n- Oracle (grado de inversión) se compara contra el índice BBB (FRED `BAMLC0A4CBBB`); CoreWeave contra alto rendimiento (`BAMLH0A0HYM2`).\n- No se encontró lectura reciente propia de Microsoft."
+        }
+      ]
+    },
     {
       "id": "2026-12-costco-vs-qqq",
       "titulo": "Costco rinde menos que QQQ a cinco años",
