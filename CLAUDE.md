@@ -11,28 +11,33 @@ Código, datos, este archivo y cualquier log se mantienen mínimos. Antes de cer
 - `analisis/` — scripts y datos de apoyo (precios semanales vía GitHub Actions; hacer `git pull` antes de `push`).
 - Contraseña: `PASS_HASH` (SHA-256) en `app.js`.
 
-## Una tesis
+## Una tesis (se lee: pregunta → cifras → partida → razonamiento → conclusión → qué vigilar)
 ```json
 {
   "id": "AAAA-MM-tema", "titulo": "", "fecha": "AAAA-MM", "horizonte": "", "proxima_revision": "AAAA-MM-DD", "activos": [],
   "estado": "abierta | confirmada | refutada | mixta",
-  "contexto": "Markdown. Qué pasaba y con qué información se contaba. Se congela al plantearla.",
-  "tesis": "Conclusión falsable", "evidencia": ["Con qué información se llegó"],
+  "pregunta": "Una línea", "respuesta": "Una línea: la tesis corta",
+  "metricas": [ { "etiqueta": "", "valor": "estimado", "nota": "actual / fecha", "alerta": false } ],
+  "partida": ["Datos cortos: qué pasaba y con qué información. Se congela al plantearla."],
+  "razonamiento": [ { "op": "+ | → | vs | = (omitir en el primero)", "texto": "", "valor": "", "nota": "", "total": false } ],
+  "conclusion": "Tesis completa, falsable", "me_equivoque_si": "",
   "elementos": [
-    { "id": "c1", "tipo": "confirma", "texto": "", "umbral": "", "estado": "pendiente | cumplido | no cumplido" },
-    { "id": "r1", "tipo": "refuta",   "texto": "", "umbral": "", "estado": "pendiente | activado | descartado" }
+    { "id": "c1", "tipo": "confirma", "texto": "", "umbral": "", "nota": "", "ultimo": "", "ultimo_fecha": "", "estado": "pendiente | cumplido | no cumplido" },
+    { "id": "r1", "tipo": "refuta",   "texto": "", "umbral": "", "ultimo": "", "estado": "pendiente | activado | descartado" }
   ],
   "evolucion": [ { "fecha": "", "hecho": "", "elemento": "c1", "efecto": "confirma | refuta" } ],
+  "proximo": "Siguiente evento o revisión",
   "resultado": null,        // al cerrar: { "fecha": "", "que_paso": "Markdown" }
   "autoevaluacion": null,   // al cerrar: { "mejor_pronostico": [], "se_escapo": [], "ajustes": [] }
   "anexos": []              // opcional: [{ "titulo": "", "contenido": "Markdown" }]
 }
 ```
+Textos cortos: cifras en `metricas`, hechos en `partida`, la cadena de cálculo en `razonamiento` (cada paso con su valor). Nada de párrafos largos fuera de `conclusion` y anexos. `alerta: true` cuando el dato actual se aleja del estimado.
 
 ## Reglas de captura
 1. Solo tesis reales que Daniel trabajó; nada de relleno.
-2. El contexto no se reescribe. Si la tesis cambia de fondo, se cierra y se abre otra.
-3. `evolucion` solo lleva hechos que confirman o refutan un elemento; actualizar el `estado` de ese elemento.
+2. `partida` no se reescribe. Si la tesis cambia de fondo, se cierra y se abre otra.
+3. `evolucion` solo lleva hechos que confirman o refutan un elemento; actualizar `estado`, `ultimo` y `ultimo_fecha` de ese elemento (y la `metrica` afectada).
 4. Antes de llenar `resultado` y `autoevaluacion`, Daniel dice primero qué ocurrió y qué se le escapó.
 5. Datos y análisis de apoyo van en `anexos`.
 6. Actualizar `"actualizado"`. Sin montos de patrimonio ni datos sensibles (repositorio público). Commits en español.

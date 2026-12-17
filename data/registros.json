@@ -5,6 +5,7 @@
       "id": "2026-12-contagio-credito-centros-datos",
       "titulo": "Estrés de crédito por centros de datos: de Oracle a los grandes",
       "fecha": "2026-12",
+      "estado": "abierta",
       "horizonte": "3 meses (a mar-2027)",
       "proxima_revision": "2027-03-16",
       "activos": [
@@ -14,45 +15,6 @@
         "GOOGL",
         "AMZN",
         "META"
-      ],
-      "estado": "abierta",
-      "contexto": "- **Mercado:** desde octubre caen QQQ, S&P 500 y VIG. El bono a 10 años sube: parecido a 2022 (compresión de múltiplo), no necesariamente deterioro del negocio.\n- **Crédito:** el spread de alto rendimiento (ICE BofA, FRED) llegó a 3.85% el 14-dic-2026, máximo de 52 semanas (3.23% hace un mes, 2.91% hace un año). Ya no es solo tasas: hay algo de estrés de crédito, aunque el nivel sigue moderado.\n- **Pregunta:** muchas empresas que gastan en centros de datos lo financian con deuda; se dice que su flujo libre las mantiene sanas. La hipótesis es sobre los que gastan, no sobre los que les venden (semiconductores).\n- **Lectura por empresa (dic-2026):** Microsoft, Alphabet, Amazon y Meta sin brecha: spreads en o debajo del índice AA, aunque ya pesan ~1/3 de ese índice. Oracle (BBB-) con CDS a 5 años en récord de ~385 pb el 4-dic (el doble en tres meses), ~2.6 pts sobre el índice BBB (1.21%). CoreWeave en estrés: notas 2031 de 744 a 1,346 pb (28-sep a 25-nov), casi 10 pts sobre alto rendimiento.\n- **Decisión:** usar a Oracle como indicador de estrés y de transmisión hacia los grandes. Umbrales numéricos aún sin definir; por ahora solo dirección.",
-      "tesis": "El estrés de crédito por el gasto en centros de datos empieza en los que más dependen de deuda y se transmite a los grandes: a marzo de 2027 el spread de Oracle se abre más y los spreads de Microsoft, Alphabet, Amazon y Meta se separan del índice AA.",
-      "evidencia": [
-        "Spread de alto rendimiento en máximo de 52 semanas (3.85%, 14-dic-2026), con el bono a 10 años al alza",
-        "CDS de Oracle a 5 años en récord (~385 pb, 4-dic-2026), el doble en tres meses",
-        "CoreWeave ~10 pts sobre el índice de alto rendimiento",
-        "Los cuatro grandes aún en o debajo del índice AA"
-      ],
-      "elementos": [
-        {
-          "id": "c1",
-          "tipo": "confirma",
-          "texto": "El spread de Oracle se abre más",
-          "umbral": "Línea de alarma (ancla de mercado, no inventada): spread del bono de Oracle al nivel de los bonos BB (índice BB ~241 pb el 15-dic-2026). Ahí el mercado ya la trata como basura aunque siga BBB-. Pendiente: medir el spread de su bono; el CDS (~385 pb) no sirve para esta comparación.",
-          "estado": "pendiente"
-        },
-        {
-          "id": "c2",
-          "tipo": "confirma",
-          "texto": "Los grandes se separan del índice AA",
-          "umbral": "Spreads de MSFT, GOOGL, AMZN o META por encima del índice AA",
-          "estado": "pendiente"
-        },
-        {
-          "id": "r1",
-          "tipo": "refuta",
-          "texto": "Oracle se estabiliza o cierra su spread",
-          "umbral": "CDS 5 años por debajo de ~385 pb en la revisión",
-          "estado": "pendiente"
-        },
-        {
-          "id": "r2",
-          "tipo": "refuta",
-          "texto": "No hay transmisión: Oracle se abre pero los grandes siguen en o debajo del AA",
-          "umbral": "En la revisión",
-          "estado": "pendiente"
-        }
       ],
       "evolucion": [],
       "resultado": null,
@@ -70,62 +32,266 @@
           "titulo": "Por qué el spread importa para las acciones",
           "contenido": "- **Lo que exige el comprador = tasa del gobierno + premio por riesgo.** En deuda ese premio es el spread (se observa directo en la tasa del bono); en acciones se estima con la beta (CAPM), porque el accionista no tiene un pago prometido.\n- **Múltiplo = 1 / (lo exigido − el crecimiento).** Si suben las tasas, cae el precio aunque la utilidad no cambie (ejemplo: de 10% a 12% exigido con 5% de crecimiento, el precio cae ~29%). Eso explica la caída desde octubre: subió lo exigido, no se enfermó el negocio.\n- **Si sube solo el spread de una empresa, el mercado duda de ella en particular,** no de las tasas.\n- **Contagio:** todos apuestan al mismo gasto en IA; si a Oracle no le sale, el mercado duda de los demás aunque estén sanos.\n- **Alarma temprana:** el acreedor cobra antes que el accionista. Si el acreedor ya está nervioso (spread abriéndose), el accionista debería estarlo más."
         }
-      ]
+      ],
+      "pregunta": "¿El estrés de crédito por el gasto en centros de datos pasa de los más endeudados a los grandes?",
+      "respuesta": "Sí, empieza en Oracle: a marzo de 2027 su spread se abre más y los de Microsoft, Alphabet, Amazon y Meta se separan del índice AA.",
+      "metricas": [
+        {
+          "etiqueta": "Alto rendimiento",
+          "valor": "3.85%",
+          "nota": "máx. 52 sem · 14-dic (3.23% hace 1 mes)",
+          "alerta": true
+        },
+        {
+          "etiqueta": "Índice BBB",
+          "valor": "1.21%",
+          "nota": "10-dic"
+        },
+        {
+          "etiqueta": "Índice BB",
+          "valor": "2.41%",
+          "nota": "línea de alarma · 15-dic"
+        },
+        {
+          "etiqueta": "CDS Oracle 5a",
+          "valor": "~385 pb",
+          "nota": "récord · 2x en 3 meses (4-dic)",
+          "alerta": true
+        },
+        {
+          "etiqueta": "Oracle vs BBB",
+          "valor": "+2.6 pts",
+          "nota": "calificación BBB-"
+        },
+        {
+          "etiqueta": "CoreWeave 2031",
+          "valor": "1,346 pb",
+          "nota": "~10 pts sobre alto rendimiento",
+          "alerta": true
+        },
+        {
+          "etiqueta": "Grandes vs AA",
+          "valor": "en o debajo",
+          "nota": "MSFT · GOOGL · AMZN · META"
+        }
+      ],
+      "partida": [
+        "Desde octubre caen QQQ, S&P 500 y VIG; el bono a 10 años sube. Parecido a 2022 (compresión de múltiplo), no necesariamente deterioro del negocio.",
+        "El spread de alto rendimiento llegó a 3.85% (máximo de 52 semanas; 2.91% hace un año): ya hay algo de estrés de crédito, aunque moderado.",
+        "Muchas empresas financian con deuda su gasto en centros de datos; se dice que su flujo libre las mantiene sanas. La hipótesis es sobre los que gastan, no sobre los que les venden (semiconductores).",
+        "Los cuatro grandes ya pesan ~1/3 del índice AA. Oracle (BBB-) y CoreWeave muestran estrés.",
+        "Decisión: usar a Oracle como indicador de estrés y de transmisión hacia los grandes."
+      ],
+      "razonamiento": [
+        {
+          "texto": "Gasto en centros de datos financiado con deuda",
+          "valor": "deuda ↑"
+        },
+        {
+          "op": "→",
+          "texto": "El estrés aparece primero en los más endeudados: Oracle y CoreWeave",
+          "valor": "CDS ~385 pb"
+        },
+        {
+          "op": "→",
+          "texto": "Todos apuestan al mismo gasto en IA: si a Oracle no le sale, el mercado duda de los demás aunque estén sanos",
+          "valor": "contagio"
+        },
+        {
+          "op": "=",
+          "texto": "Los spreads de los grandes se separan del índice AA",
+          "valor": "a mar-2027",
+          "total": true
+        }
+      ],
+      "conclusion": "El estrés de crédito por el gasto en centros de datos empieza en los que más dependen de deuda y se transmite a los grandes: a marzo de 2027 el spread de Oracle se abre más y los spreads de Microsoft, Alphabet, Amazon y Meta se separan del índice AA.",
+      "me_equivoque_si": "Oracle se estabiliza o cierra su spread (CDS < ~385 pb), o se abre sin que los grandes se separen del AA.",
+      "elementos": [
+        {
+          "id": "c1",
+          "tipo": "confirma",
+          "texto": "El spread de Oracle se abre más",
+          "umbral": "Spread del bono de Oracle al nivel del índice BB (~241 pb)",
+          "estado": "pendiente",
+          "nota": "Ahí el mercado ya la trata como basura aunque siga BBB-. El CDS (~385 pb) no sirve para esta comparación; falta medir el spread del bono.",
+          "ultimo": "Sin medir",
+          "ultimo_fecha": "spread del bono"
+        },
+        {
+          "id": "c2",
+          "tipo": "confirma",
+          "texto": "Los grandes se separan del índice AA",
+          "umbral": "Spreads de MSFT, GOOGL, AMZN o META por encima del índice AA",
+          "estado": "pendiente",
+          "ultimo": "En o debajo del AA",
+          "ultimo_fecha": "dic-2026"
+        },
+        {
+          "id": "r1",
+          "tipo": "refuta",
+          "texto": "Oracle se estabiliza o cierra su spread",
+          "umbral": "CDS 5 años por debajo de ~385 pb en la revisión",
+          "estado": "pendiente",
+          "ultimo": "~385 pb",
+          "ultimo_fecha": "4-dic-2026"
+        },
+        {
+          "id": "r2",
+          "tipo": "refuta",
+          "texto": "No hay transmisión: Oracle se abre pero los grandes siguen en o debajo del AA",
+          "umbral": "En la revisión",
+          "estado": "pendiente",
+          "ultimo": "—"
+        }
+      ],
+      "proximo": "Revisión 16-mar-2027. Antes: repasar spreads y calificaciones con números propios (tema sin asimilar)."
+    },
+    {
+      "id": "2026-12-ko-precio-justo",
+      "titulo": "Coca-Cola a ~$93: precio justo, sin margen de error",
+      "fecha": "2026-12",
+      "estado": "abierta",
+      "horizonte": "5 años (a dic-2031)",
+      "proxima_revision": "2027-02-15",
+      "activos": [
+        "KO"
+      ],
+      "evolucion": [],
+      "resultado": null,
+      "autoevaluacion": null,
+      "anexos": [
+        {
+          "titulo": "Crecimiento orgánico 2021–2025 (10-K)",
+          "contenido": "| | 2021 | 2022 | 2023 | 2024 | 2025 | Promedio |\n|---|---|---|---|---|---|---|\n| Volumen | 9% | 5% | 2% | 2% | 1% | 3.8% |\n| Precio/mezcla | 6% | 11% | 10% | 11% | 4% | 8.4% |\n| Orgánico | 15% | 16% | 12% | 13% | 5% | 12.2% |\n\nEl volumen de 2021 está sesgado por la reapertura tras el confinamiento."
+        },
+        {
+          "titulo": "Sensibilidad al rendimiento exigido (Gordon, UPA $3.39, crecimiento 4.5%)",
+          "contenido": "| Exigido | Valor aprox. | Contra ~$93 |\n|---|---|---|\n| 6.07% (CAPM) | ~$216 | Muy barata |\n| 7% | ~$136 | Barata |\n| 8% | ~$97 | Precio justo |\n\nExigido y crecimiento están tan cerca que cada décima mueve mucho el valor: la conclusión depende más de cuánto se le exige que de cuánto crece."
+        }
+      ],
+      "pregunta": "¿A ~$93, Coca-Cola (KO) paga el 8% anual que le exijo?",
+      "respuesta": "Sí, ~8% al año, si su utilidad por acción comparable crece al menos 4.4% anual.",
+      "metricas": [
+        {
+          "etiqueta": "Precio",
+          "valor": "$93",
+          "nota": "actual $93 (dic-2026)"
+        },
+        {
+          "etiqueta": "P/U 12m",
+          "valor": "27.5x",
+          "nota": "UPA $3.39"
+        },
+        {
+          "etiqueta": "Exijo",
+          "valor": "8%",
+          "nota": "CAPM 6.07%"
+        },
+        {
+          "etiqueta": "El precio pide",
+          "valor": "4.4%",
+          "nota": "crecimiento anual"
+        },
+        {
+          "etiqueta": "Estimo",
+          "valor": "4.5%",
+          "nota": "actual: pendiente 4T-26"
+        },
+        {
+          "etiqueta": "Volumen",
+          "valor": "~2%",
+          "nota": "actual 1% (2025)",
+          "alerta": true
+        },
+        {
+          "etiqueta": "Precio/mezcla",
+          "valor": "~2.5%",
+          "nota": "actual 4% (2025)",
+          "alerta": true
+        },
+        {
+          "etiqueta": "Margen operativo",
+          "valor": "constante",
+          "nota": "actual 28.7% (2025, base favorable por fairlife 2024)",
+          "alerta": true
+        }
+      ],
+      "partida": [
+        "Cotiza en ~$93: 27.5 veces su UPA de 12 meses ($3.39).",
+        "Bono a 10 años 4.90%; beta ~0.26 → CAPM 6.07%, casi igual al bono. Decido exigirle 8%.",
+        "2021–25: creció sobre todo por precio/mezcla (~8.4%) y poco por volumen (~3.8%, inflado por la reapertura de 2021).",
+        "2025: precio/mezcla 4% y volumen 1%. El motor de precio se frenó al enfriarse la inflación."
+      ],
+      "razonamiento": [
+        {
+          "texto": "Rendimiento de utilidades (1 ÷ 27.5)",
+          "valor": "3.6%"
+        },
+        {
+          "op": "+",
+          "texto": "Crecimiento: volumen ~2% + precio ~2.5%",
+          "valor": "4.5%",
+          "nota": "margen constante (~25–27%) · recompras ≈ 0 (4.325 → 4.302 mil millones de acciones, 2021–25)"
+        },
+        {
+          "op": "=",
+          "texto": "Rendimiento esperado",
+          "valor": "≈ 8%",
+          "total": true
+        }
+      ],
+      "conclusion": "Si compro KO a ~$93, espero ganar cerca de 8% al año: 3.6% de rendimiento de utilidades más 4.5% de crecimiento.",
+      "me_equivoque_si": "su utilidad por acción comparable crece menos de 4.4% anual.",
+      "elementos": [
+        {
+          "id": "c1",
+          "tipo": "confirma",
+          "texto": "La utilidad por acción comparable crece al menos lo que pide el precio",
+          "umbral": "≥ 4.4% anual",
+          "estado": "pendiente",
+          "ultimo": "Pendiente",
+          "ultimo_fecha": "reporte 4T-26"
+        },
+        {
+          "id": "c2",
+          "tipo": "confirma",
+          "texto": "El volumen sostiene su ritmo",
+          "umbral": "Concentrate sales ~2% anual",
+          "estado": "pendiente",
+          "ultimo": "1%",
+          "ultimo_fecha": "2025"
+        },
+        {
+          "id": "c3",
+          "tipo": "confirma",
+          "texto": "El precio/mezcla aporta sin depender de inflación alta",
+          "umbral": "~2.5% anual",
+          "estado": "pendiente",
+          "ultimo": "4%",
+          "ultimo_fecha": "2025"
+        },
+        {
+          "id": "r1",
+          "tipo": "refuta",
+          "texto": "La utilidad por acción comparable crece menos de lo que pide el precio",
+          "umbral": "< 4.4% anual",
+          "estado": "pendiente",
+          "ultimo": "Pendiente",
+          "ultimo_fecha": "reporte 4T-26"
+        }
+      ],
+      "proximo": "Reporte 4T-2026 (~mediados de feb-2027): solo ver la dirección de volumen, precio/mezcla y UPA comparable contra 2%, 2.5% y 4.4%; no confirma ni refuta."
     },
     {
       "id": "2026-12-costco-vs-qqq",
       "titulo": "Costco rinde menos que QQQ a cinco años",
       "fecha": "2026-12",
+      "estado": "abierta",
       "horizonte": "5 años (a dic-2031)",
       "proxima_revision": "2027-12-15",
       "activos": [
         "COST",
         "QQQ"
-      ],
-      "estado": "abierta",
-      "contexto": "Costco cotiza en ~$1,049, ~48 veces su utilidad pasada. Exigencia por CAPM ~9.1% (beta 0.82). QQQ promete ~10% anual a cinco años en el escenario base (crecimiento de 10% y múltiplo constante). La pregunta: ¿a este precio, Costco le gana a QQQ como pieza extra del portafolio?",
-      "tesis": "Al precio de hoy, Costco rinde menos que QQQ en los próximos cinco años: su utilidad por acción crecerá ~12% anual, menos que el ~14% que pide el precio, y el mercado pagará un múltiplo menor a 48 veces. Atractiva cerca de $900 o menos.",
-      "evidencia": [
-        "DCF inverso (9.1% exigido, perpetuidad 4.5%): el precio pide ~14% anual de crecimiento de la utilidad por acción durante 10 años.",
-        "Escenario base: ventas 9% y margen +1 décima por año → utilidad ~12% anual → valor ~$897 (cara, ~17% arriba).",
-        "Historia: utilidad por acción ~12–13% anual en la última década (de memoria, por verificar)."
-      ],
-      "elementos": [
-        {
-          "id": "c1",
-          "tipo": "confirma",
-          "texto": "La utilidad por acción crece menos de lo que pide el precio",
-          "umbral": "Promedio anual < 14%",
-          "estado": "pendiente"
-        },
-        {
-          "id": "c2",
-          "tipo": "confirma",
-          "texto": "El múltiplo baja",
-          "umbral": "P/U por debajo de 48x en la revisión",
-          "estado": "pendiente"
-        },
-        {
-          "id": "c3",
-          "tipo": "confirma",
-          "texto": "Rendimiento total de COST menor que el de QQQ",
-          "umbral": "Acumulado a dic-2031",
-          "estado": "pendiente"
-        },
-        {
-          "id": "r1",
-          "tipo": "refuta",
-          "texto": "La utilidad crece al ritmo que pide el precio",
-          "umbral": "≥ 14% anual dos años seguidos",
-          "estado": "pendiente"
-        },
-        {
-          "id": "r2",
-          "tipo": "refuta",
-          "texto": "El múltiplo se sostiene con crecimiento sano",
-          "umbral": "P/U ≥ 48x con utilidad ≥ 12% anual",
-          "estado": "pendiente"
-        }
       ],
       "evolucion": [],
       "resultado": null,
@@ -139,7 +305,120 @@
           "titulo": "Escenarios a 10 años (después 4.5%)",
           "contenido": "- Pesimista: ventas 7%, margen igual → ~$607.\n- Base: ventas 9%, margen +1 décima/año, utilidad ~12% → ~$897.\n- Optimista: ventas 10%, margen +2 décimas/año, utilidad ~16% → ~$1,226."
         }
-      ]
+      ],
+      "pregunta": "¿A ~$1,049, Costco le gana a QQQ a cinco años como pieza extra del portafolio?",
+      "respuesta": "No: rinde menos que QQQ. Se vuelve atractiva cerca de $900 o menos.",
+      "metricas": [
+        {
+          "etiqueta": "Precio",
+          "valor": "$1,049",
+          "nota": "dic-2026"
+        },
+        {
+          "etiqueta": "P/U",
+          "valor": "48x",
+          "nota": "utilidad pasada"
+        },
+        {
+          "etiqueta": "Exigido",
+          "valor": "9.1%",
+          "nota": "CAPM, beta 0.82"
+        },
+        {
+          "etiqueta": "El precio pide",
+          "valor": "14%",
+          "nota": "UPA anual, 10 años"
+        },
+        {
+          "etiqueta": "Estimo",
+          "valor": "~12%",
+          "nota": "UPA anual"
+        },
+        {
+          "etiqueta": "Valor base",
+          "valor": "~$897",
+          "nota": "cara ~17%"
+        },
+        {
+          "etiqueta": "QQQ",
+          "valor": "~10%",
+          "nota": "anual a 5 años"
+        }
+      ],
+      "partida": [
+        "Cotiza en ~$1,049, ~48 veces su utilidad pasada.",
+        "Exigencia por CAPM ~9.1% (beta 0.82).",
+        "QQQ promete ~10% anual a cinco años en el escenario base (crecimiento 10%, múltiplo constante).",
+        "Historia: UPA ~12–13% anual en la última década (de memoria, por verificar)."
+      ],
+      "razonamiento": [
+        {
+          "texto": "DCF inverso (9.1% exigido, perpetuidad 4.5%): lo que pide el precio",
+          "valor": "14%/año"
+        },
+        {
+          "op": "vs",
+          "texto": "Escenario base: ventas 9% y margen +1 décima por año",
+          "valor": "~12%/año"
+        },
+        {
+          "op": "→",
+          "texto": "Valor base",
+          "valor": "~$897",
+          "nota": "si el múltiplo baja de 48x a 40x, ~8.5% anual; si se queda en 48x, ~12.5%"
+        },
+        {
+          "op": "=",
+          "texto": "Con múltiplo a la baja, rinde menos que QQQ (~10%)",
+          "valor": "< QQQ",
+          "total": true
+        }
+      ],
+      "conclusion": "Al precio de hoy, Costco rinde menos que QQQ en los próximos cinco años: su utilidad por acción crecerá ~12% anual, menos que el ~14% que pide el precio, y el mercado pagará un múltiplo menor a 48 veces. Atractiva cerca de $900 o menos.",
+      "me_equivoque_si": "la utilidad crece ≥ 14% anual dos años seguidos, o el múltiplo se sostiene en ≥ 48x con utilidad ≥ 12% anual.",
+      "elementos": [
+        {
+          "id": "c1",
+          "tipo": "confirma",
+          "texto": "La utilidad por acción crece menos de lo que pide el precio",
+          "umbral": "Promedio anual < 14%",
+          "estado": "pendiente",
+          "ultimo": "—"
+        },
+        {
+          "id": "c2",
+          "tipo": "confirma",
+          "texto": "El múltiplo baja",
+          "umbral": "P/U por debajo de 48x en la revisión",
+          "estado": "pendiente",
+          "ultimo": "—"
+        },
+        {
+          "id": "c3",
+          "tipo": "confirma",
+          "texto": "Rendimiento total de COST menor que el de QQQ",
+          "umbral": "Acumulado a dic-2031",
+          "estado": "pendiente",
+          "ultimo": "—"
+        },
+        {
+          "id": "r1",
+          "tipo": "refuta",
+          "texto": "La utilidad crece al ritmo que pide el precio",
+          "umbral": "≥ 14% anual dos años seguidos",
+          "estado": "pendiente",
+          "ultimo": "—"
+        },
+        {
+          "id": "r2",
+          "tipo": "refuta",
+          "texto": "El múltiplo se sostiene con crecimiento sano",
+          "umbral": "P/U ≥ 48x con utilidad ≥ 12% anual",
+          "estado": "pendiente",
+          "ultimo": "—"
+        }
+      ],
+      "proximo": "Revisión anual: 15-dic-2027."
     },
     {
       "id": "2026-12-nucleo-portafolio",
@@ -155,47 +434,6 @@
         "VTIP",
         "VDE"
       ],
-      "contexto": "- **Mercado:** el Nasdaq venía de una corrección en noviembre; no había intención de vender.\n- **Portafolio de partida:** ~60% QQQ, 30% VIG, 10% VDE. Largo plazo, rebalanceo solo con aportaciones (sin vender, por comisiones e impuestos). Aportaciones pausadas en diciembre para reforzar la reserva de corto plazo.\n- **Cómo se llegó aquí:** primero se definió el trabajo de cada activo (QQQ = crecimiento con volatilidad aceptada; VIG = ancla de calidad). Faltaba un activo al cual recurrir cuando todo cae. El criterio cambió de *maximizar rendimiento en todo escenario* a *minimizar pérdidas en crisis*. El oro se descartó por improductivo; se mantuvo VDE contra inflación y se agregaron bonos largos (recesión) y TIPS de corto plazo (inflación).\n- **Información disponible:** solo razonamiento y memoria de episodios (COVID 2020, inflación 2022). Sin datos procesados: Yahoo Finance estaba bloqueado en el entorno de Claude.",
-      "tesis": "Un núcleo de QQQ 60%, VIG 20%, bonos largos del Tesoro 10%, TIPS de corto plazo 5% y VDE 5% reduce de forma relevante la caída del portafolio en crisis, sin ceder demasiado crecimiento en años buenos.",
-      "evidencia": [
-        "En la recesión de 2020 los bonos largos del Tesoro subieron mientras las acciones caían",
-        "En inflación (2022) los bonos largos cayeron junto con las acciones; energía y bonos ligados a inflación resistieron mejor",
-        "Como no se puede anticipar el tipo de crisis, la protección se reparte entre ambos regímenes"
-      ],
-      "elementos": [
-        {
-          "id": "c1",
-          "tipo": "confirma",
-          "texto": "Correlación QQQ–VIG entre 0.4 y 0.6",
-          "estado": "pendiente"
-        },
-        {
-          "id": "c2",
-          "tipo": "confirma",
-          "texto": "En recesión (2008, 2020) los bonos largos suben mientras QQQ cae",
-          "estado": "pendiente"
-        },
-        {
-          "id": "c3",
-          "tipo": "confirma",
-          "texto": "En inflación (2022) VDE y TIPS amortiguan mientras los bonos largos caen con QQQ",
-          "estado": "pendiente"
-        },
-        {
-          "id": "r1",
-          "tipo": "refuta",
-          "texto": "La caída máxima del esquema no mejora de forma relevante frente al portafolio de partida (60/30/10)",
-          "umbral": "Por definir: ¿cuántos puntos de caída máxima son 'relevantes'?",
-          "estado": "pendiente"
-        },
-        {
-          "id": "r2",
-          "tipo": "refuta",
-          "texto": "El rendimiento cedido en años buenos es mayor al que está dispuesto a aceptar",
-          "umbral": "Por definir",
-          "estado": "pendiente"
-        }
-      ],
       "evolucion": [],
       "resultado": null,
       "autoevaluacion": null,
@@ -204,74 +442,112 @@
           "titulo": "Datos para la validación",
           "contenido": "Precios ajustados diarios (QQQ, VIG, VDE, TLT, VTIP, SPY desde 2007) se descargan automáticamente cada viernes con GitHub Actions: `analisis/descargar_precios.py` → `analisis/datos/precios.csv`."
         }
-      ]
-    },
-    {
-      "id": "2026-12-ko-precio-justo",
-      "titulo": "Coca-Cola a ~$93: precio justo, sin margen de error",
-      "fecha": "2026-12",
-      "horizonte": "5 años (a dic-2031)",
-      "proxima_revision": "2027-02-15",
-      "activos": [
-        "KO"
       ],
-      "estado": "abierta",
-      "contexto": "KO cotiza en ~$93, ~27.5 veces su utilidad por acción de los últimos doce meses (~$3.39). Bono a 10 años en 4.90%; beta de KO ~0.26, así que el CAPM da solo ~6.07%, casi lo mismo que el bono. Daniel decide exigirle 8%. En 2021–2025 las ventas orgánicas crecieron sobre todo por precio/mezcla (promedio ~8.4%) y poco por volumen (~3.8%, inflado por la reapertura de 2021). En 2025 el precio/mezcla cayó a 4% y el volumen a 1%: el motor de precio se frenó al enfriarse la inflación. La pregunta: ¿a este precio KO paga lo que Daniel le exige?",
-      "tesis": "Si compro KO a ~$93, espero ganar cerca de 8% al año: 3.6% de rendimiento de utilidades más 4.5% de crecimiento. Me equivoqué si su utilidad por acción comparable crece menos de 4.4% anual.",
-      "evidencia": [
-        "Rendimiento de utilidades: 1 ÷ 27.5 ≈ 3.6%. Con 8% exigido, el precio pide ~4.4% de crecimiento; con 6.07% (CAPM), solo ~2.4%.",
-        "Estimación de 4.5%: volumen ~2% (ritmo reciente sin 2021) + precio ~2.5% (inflación normal).",
-        "Margen operativo sin tendencia clara (~25–27% sin cargos únicos): supuesto de margen constante.",
-        "Recompras casi nulas: acciones de 4.325 mil millones (2021) a 4.302 mil millones (2025); compensan lo que se emite a empleados.",
-        "MD&A 2025: aumentos de precio en todos los segmentos, parte arrastrados de 2024, y precio inflacionario en Argentina, que se pierde al convertir a dólares."
+      "pregunta": "¿Cómo protejo el núcleo del portafolio en una crisis sin ceder demasiado crecimiento?",
+      "respuesta": "Con 20% de protección repartida: QQQ 60 · VIG 20 · bonos largos 10 · TIPS 5 · VDE 5.",
+      "metricas": [
+        {
+          "etiqueta": "QQQ",
+          "valor": "60%",
+          "nota": "crecimiento"
+        },
+        {
+          "etiqueta": "VIG",
+          "valor": "20%",
+          "nota": "ancla de calidad"
+        },
+        {
+          "etiqueta": "Bonos largos",
+          "valor": "10%",
+          "nota": "TLT · recesión"
+        },
+        {
+          "etiqueta": "TIPS corto",
+          "valor": "5%",
+          "nota": "VTIP · inflación"
+        },
+        {
+          "etiqueta": "VDE",
+          "valor": "5%",
+          "nota": "energía · inflación"
+        },
+        {
+          "etiqueta": "Partida",
+          "valor": "60/30/10",
+          "nota": "QQQ / VIG / VDE"
+        }
       ],
+      "partida": [
+        "El Nasdaq venía de una corrección en noviembre; no había intención de vender.",
+        "Portafolio de partida ~60% QQQ, 30% VIG, 10% VDE. Rebalanceo solo con aportaciones (sin vender, por comisiones e impuestos); aportaciones pausadas en diciembre para reforzar la reserva.",
+        "Se definió el trabajo de cada activo: QQQ = crecimiento con volatilidad aceptada; VIG = ancla de calidad. Faltaba un activo al cual recurrir cuando todo cae.",
+        "Criterio: de maximizar rendimiento en todo escenario a minimizar pérdidas en crisis.",
+        "Solo razonamiento y memoria de episodios (2020, 2022); sin datos procesados."
+      ],
+      "razonamiento": [
+        {
+          "texto": "Recesión (2020): bonos largos suben cuando caen las acciones",
+          "valor": "TLT 10%"
+        },
+        {
+          "op": "+",
+          "texto": "Inflación (2022): bonos largos caen con las acciones; energía y TIPS resisten",
+          "valor": "VDE 5% · TIPS 5%"
+        },
+        {
+          "op": "+",
+          "texto": "Oro descartado por improductivo",
+          "valor": "0%"
+        },
+        {
+          "op": "=",
+          "texto": "Protección repartida, porque no se puede anticipar el tipo de crisis",
+          "valor": "20%",
+          "total": true
+        }
+      ],
+      "conclusion": "Un núcleo de QQQ 60%, VIG 20%, bonos largos del Tesoro 10%, TIPS de corto plazo 5% y VDE 5% reduce de forma relevante la caída del portafolio en crisis, sin ceder demasiado crecimiento en años buenos.",
+      "me_equivoque_si": "la caída máxima no mejora de forma relevante frente a 60/30/10, o el rendimiento cedido en años buenos es mayor al aceptable (umbrales por definir).",
       "elementos": [
         {
           "id": "c1",
           "tipo": "confirma",
-          "texto": "La utilidad por acción comparable crece al menos lo que pide el precio",
-          "umbral": "≥ 4.4% anual",
-          "estado": "pendiente"
+          "texto": "Correlación QQQ–VIG entre 0.4 y 0.6",
+          "estado": "pendiente",
+          "ultimo": "—"
         },
         {
           "id": "c2",
           "tipo": "confirma",
-          "texto": "El volumen sostiene su ritmo",
-          "umbral": "Concentrate sales ~2% anual",
-          "estado": "pendiente"
+          "texto": "En recesión (2008, 2020) los bonos largos suben mientras QQQ cae",
+          "estado": "pendiente",
+          "ultimo": "—"
         },
         {
           "id": "c3",
           "tipo": "confirma",
-          "texto": "El precio/mezcla aporta sin depender de inflación alta",
-          "umbral": "~2.5% anual",
-          "estado": "pendiente"
+          "texto": "En inflación (2022) VDE y TIPS amortiguan mientras los bonos largos caen con QQQ",
+          "estado": "pendiente",
+          "ultimo": "—"
         },
         {
           "id": "r1",
           "tipo": "refuta",
-          "texto": "La utilidad por acción comparable crece menos de lo que pide el precio",
-          "umbral": "< 4.4% anual",
-          "estado": "pendiente"
+          "texto": "La caída máxima del esquema no mejora de forma relevante frente al portafolio de partida (60/30/10)",
+          "umbral": "Por definir: ¿cuántos puntos de caída máxima son 'relevantes'?",
+          "estado": "pendiente",
+          "ultimo": "—"
+        },
+        {
+          "id": "r2",
+          "tipo": "refuta",
+          "texto": "El rendimiento cedido en años buenos es mayor al que está dispuesto a aceptar",
+          "umbral": "Por definir",
+          "estado": "pendiente",
+          "ultimo": "—"
         }
       ],
-      "evolucion": [],
-      "resultado": null,
-      "autoevaluacion": null,
-      "anexos": [
-        {
-          "titulo": "Tarjeta de resumen: estimado vs. actual",
-          "contenido": "| Dato | Estimado (tesis) | Actual | Fecha del actual |\n|---|---|---|---|\n| Precio de compra | ~$93 | ~$93 | dic-2026 |\n| P/U (últimos 12 meses) | 27.5x | 27.5x | dic-2026 |\n| Rendimiento de utilidades | 3.6% | 3.6% | dic-2026 |\n| Rendimiento exigido | 8% (CAPM 6.07%) | — | — |\n| Crecimiento que pide el precio | 4.4% | — | — |\n| Crecimiento de la UPA comparable | 4.5% | pendiente | reporte 4T-2026 |\n| Volumen (concentrate sales) | ~2% | 1% | 2025 |\n| Precio/mezcla | ~2.5% | 4% | 2025 |\n| Crecimiento orgánico | ~4.5% | 5% | 2025 |\n| Margen operativo | constante (~25–27%) | 28.7% | 2025 (comparación favorable por el cargo de fairlife en 2024) |\n| Acciones en circulación | sin cambio | 4.302 mil millones | 2025 |\n| Rendimiento esperado | ~8.1% anual | — | — |\n\n**Revisión:** en cada reporte trimestral, solo para ver la dirección de volumen, precio/mezcla y UPA comparable contra 2%, 2.5% y 4.4%; no para confirmar ni refutar. Primera: reporte del 4T-2026 (~mediados de feb-2027)."
-        },
-        {
-          "titulo": "Crecimiento orgánico 2021–2025 (10-K)",
-          "contenido": "| | 2021 | 2022 | 2023 | 2024 | 2025 | Promedio |\n|---|---|---|---|---|---|---|\n| Volumen | 9% | 5% | 2% | 2% | 1% | 3.8% |\n| Precio/mezcla | 6% | 11% | 10% | 11% | 4% | 8.4% |\n| Orgánico | 15% | 16% | 12% | 13% | 5% | 12.2% |\n\nEl volumen de 2021 está sesgado por la reapertura tras el confinamiento."
-        },
-        {
-          "titulo": "Sensibilidad al rendimiento exigido (Gordon, UPA $3.39, crecimiento 4.5%)",
-          "contenido": "| Exigido | Valor aprox. | Contra ~$93 |\n|---|---|---|\n| 6.07% (CAPM) | ~$216 | Muy barata |\n| 7% | ~$136 | Barata |\n| 8% | ~$97 | Precio justo |\n\nExigido y crecimiento están tan cerca que cada décima mueve mucho el valor: la conclusión depende más de cuánto se le exige que de cuánto crece."
-        }
-      ]
+      "proximo": "Definir los umbrales de r1 y r2 y validar con precios históricos (analisis/datos/precios.csv)."
     }
   ]
 }

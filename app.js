@@ -108,8 +108,8 @@ function openCard(t) {
   return `<a class="tcard ${overdue(t) ? "due" : ""}" href="#/t/${encodeURIComponent(t.id)}">
     <div class="tcard-top"><span class="v v-abierta">Abierta</span><span class="muted">${fmt(t.fecha)}</span>
       <span class="spacer"></span>${overdue(t) ? `<span class="alert">Revisión vencida · ${fmt(t.proxima_revision)}</span>` : `<span class="muted">Próx. revisión ${fmt(t.proxima_revision)}</span>`}</div>
-    <h3>${esc(t.titulo)}</h3>
-    <p class="tline">${esc(t.tesis)}</p>
+    <h3>${esc(t.pregunta || t.titulo)}</h3>
+    <p class="tline">${esc(t.respuesta || "")}</p>
     <div class="score"><span class="dots">${dots(t)}</span><span>${scoreLine(t)}</span></div>
   </a>`;
 }
@@ -125,89 +125,82 @@ function closedRow(t) {
 function renderThesis(id) {
   const t = (state.data.tesis || []).find(x => x.id === id);
   if (!t) { $("#view").innerHTML = `<a class="back" href="#/">← Tesis</a><p class="empty">No encontré esa tesis.</p>`; return; }
-  const els = t.elementos || [];
-  const elRow = e => {
-    const lab = e.tipo === "confirma"
-      ? { pendiente: ["pend", "Pendiente"], cumplido: ["ok", "Cumplido"], "no cumplido": ["no", "No cumplido"] }[e.estado]
-      : { pendiente: ["pend", "Pendiente"], activado: ["no", "Activado"], descartado: ["ok", "Descartado"] }[e.estado];
-    const [k, txt] = lab || ["pend", esc(e.estado)];
-    return `<div class="el"><span class="el-id">${esc(e.id)}</span>
-      <div class="el-body">${esc(e.texto)}${e.umbral ? `<span class="muted">Umbral: ${esc(e.umbral)}</span>` : ""}</div>
-      <span class="st st-${k}">${txt}</span></div>`;
-  };
-  const byId = Object.fromEntries(els.map(e => [e.id, e]));
+  const els = t.elementos || [], byId = Object.fromEntries(els.map(e => [e.id, e]));
+  const list = xs => (xs && xs.length) ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="ph">—</p>`;
+  const stLabel = e => e.tipo === "confirma"
+    ? ({ cumplido: ["ok", "Cumplido"], "no cumplido": ["no", "No cumplido"] }[e.estado] || ["pend", "Pendiente"])
+    : ({ activado: ["no", "Activado"], descartado: ["ok", "Descartado"] }[e.estado] || ["pend", "Pendiente"]);
+  const row = e => { const [k, txt] = stLabel(e); return `<tr>
+      <td class="kind ${e.tipo === "confirma" ? "k-c" : "k-r"}">${e.tipo === "confirma" ? "CONFIRMA" : "REFUTA"}</td>
+      <td>${esc(e.texto)}${e.nota ? `<span class="muted">${esc(e.nota)}</span>` : ""}</td>
+      <td class="num">${esc(e.umbral || "—")}</td>
+      <td>${esc(e.ultimo || "—")}${e.ultimo_fecha ? `<span class="muted">${esc(e.ultimo_fecha)}</span>` : ""}</td>
+      <td><span class="st st-${k}">${txt}</span></td></tr>`; };
   const evo = (t.evolucion || []).slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
   const ae = t.autoevaluacion;
-  const list = xs => (xs && xs.length) ? `<ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p class="muted">—</p>`;
 
   $("#view").innerHTML = `
     <a class="back" href="#/">← Tesis</a>
-    <header class="thead"><div>
-      <div class="tcard-top"><span class="v v-${t.estado}">${VEREDICTO[t.estado] || esc(t.estado)}</span>
-        <span class="muted">${(t.activos || []).map(esc).join(" · ")}</span></div>
-      <h1>${esc(t.titulo)}</h1>
-      <div class="score big"><span class="dots">${dots(t)}</span><span>${scoreLine(t)}</span></div></div>
-      <div class="facts">
-        <div><span>Planteada</span>${fmt(t.fecha)}</div>
-        <div><span>Horizonte</span>${esc(t.horizonte || "—")}</div>
-        ${isOpen(t) ? `<div class="${overdue(t) ? "neg" : ""}"><span>Próxima revisión</span>${fmt(t.proxima_revision)}</div>` : ""}
+    <section class="qa">
+      <div>
+        <div class="q"><b>PREGUNTA</b>${esc(t.pregunta)}</div>
+        <div class="a"><b>RESPUESTA</b>${esc(t.respuesta)}</div>
       </div>
-    </header>
-    <div class="tgrid">
-    <section class="part">
-      <div class="part-h"><span class="n">1</span><h2>Contexto</h2><small>al plantearla · ${fmt(t.fecha)}</small></div>
-      <div class="md">${md(t.contexto)}</div>
+      <div class="side">
+        <span class="v v-${t.estado}">${VEREDICTO[t.estado] || esc(t.estado)}</span>
+        <div class="score"><span class="dots">${dots(t)}</span>${scoreLine(t)}</div>
+        <span class="muted">Planteada ${fmt(t.fecha)} · ${esc(t.horizonte || "")}${isOpen(t) ? ` · <span class="${overdue(t) ? "neg" : ""}">revisión ${fmt(t.proxima_revision)}</span>` : ""}</span>
+        <span class="muted">${(t.activos || []).map(esc).join(" · ")}</span>
+      </div>
     </section>
 
-    <section class="part key">
-      <div class="part-h"><span class="n">2</span><h2>Tesis</h2></div>
-      <p class="thesis-big">${esc(t.tesis)}</p>
-      ${(t.evidencia || []).length ? `<div class="label">Con qué información llegué</div>${list(t.evidencia)}` : ""}
+    ${(t.metricas || []).length ? `<section class="kpis">${t.metricas.map(m => `
+      <div class="kpi"><span>${esc(m.etiqueta)}</span><b>${esc(m.valor)}</b>${m.nota ? `<small class="${m.alerta ? "off" : ""}">${esc(m.nota)}</small>` : ""}</div>`).join("")}</section>` : ""}
+
+    <section class="flow">
+      <div class="step"><h3><span class="n">1</span>Punto de partida</h3>${list(t.partida)}</div>
+      <div class="arrow">→</div>
+      <div class="step"><h3><span class="n">2</span>Razonamiento</h3><div class="chain">${(t.razonamiento || []).map(r => `
+        ${r.op ? `<div class="op plus">${esc(r.op)}</div>` : ""}
+        <div class="link ${r.total ? "total" : ""}">${esc(r.texto)}<b>${esc(r.valor || "")}</b></div>
+        ${r.nota ? `<div class="op">${esc(r.nota)}</div>` : ""}`).join("")}</div></div>
+      <div class="arrow">→</div>
+      <div class="step concl"><h3><span class="n">3</span>Conclusión</h3>
+        <p>${esc(t.conclusion)}</p>
+        ${t.me_equivoque_si ? `<div class="wrong"><span>Me equivoqué si</span>${esc(t.me_equivoque_si)}</div>` : ""}</div>
     </section>
 
-    <section class="part">
-      <div class="part-h"><span class="n">3</span><h2>Qué la confirma y qué la refuta</h2></div>
-      <div class="label pos">La confirma</div>
-      ${els.filter(e => e.tipo === "confirma").map(elRow).join("") || `<p class="muted">—</p>`}
-      <div class="label neg" style="margin-top:14px">La refuta</div>
-      ${els.filter(e => e.tipo === "refuta").map(elRow).join("") || `<p class="muted">—</p>`}
+    <section class="block">
+      <h3><span class="n">4</span>Qué vigilar</h3>
+      <div class="tablewrap"><table class="watch">
+        <thead><tr><th></th><th>Elemento</th><th>Umbral</th><th>Último dato</th><th>Estado</th></tr></thead>
+        <tbody>${els.filter(e => e.tipo === "confirma").map(row).join("")}${els.filter(e => e.tipo === "refuta").map(row).join("")}</tbody>
+      </table></div>
     </section>
 
-    <section class="part">
-      <div class="part-h"><span class="n">4</span><h2>Evolución</h2><small>solo hechos que confirman o refutan</small></div>
-      ${evo.length ? `<div class="timeline">${evo.map(ev => {
-        const e = byId[ev.elemento];
-        const pos = ev.efecto === "confirma";
-        return `<div class="tl ${pos ? "tl-ok" : "tl-no"}"><div class="date">${fmt(ev.fecha)}</div>
-          <p>${esc(ev.hecho)}</p>
-          ${e ? `<div class="tl-link"><span class="st st-${pos ? "ok" : "no"}">${pos ? "✓ Confirma" : "✗ Refuta"}</span> ${esc(e.id)} · ${esc(e.texto)}</div>` : ""}</div>`;
-      }).join("")}</div>` : `<p class="muted">Todavía no hay hechos que confirmen o refuten esta tesis.</p>`}
+    <section class="bottom">
+      <div class="block"><h3><span class="n">5</span>Evolución</h3>
+        ${evo.length ? `<div class="timeline">${evo.map(ev => { const e = byId[ev.elemento], pos = ev.efecto === "confirma";
+          return `<div class="tl ${pos ? "tl-ok" : "tl-no"}"><div class="date">${fmt(ev.fecha)}</div><p>${esc(ev.hecho)}</p>
+          ${e ? `<div class="tl-link"><span class="st st-${pos ? "ok" : "no"}">${pos ? "✓ Confirma" : "✗ Refuta"}</span> ${esc(e.id)} · ${esc(e.texto)}</div>` : ""}</div>`; }).join("")}</div>`
+          : `<p class="ph">Sin hechos todavía.</p>`}
+        ${t.proximo && isOpen(t) ? `<p class="next"><b>Próximo:</b> ${esc(t.proximo)}</p>` : ""}
+      </div>
+      <div class="block ${t.resultado ? "" : "ph-block"}"><h3><span class="n">6</span>Resultado</h3>
+        ${t.resultado ? `<div class="md">${md(t.resultado.que_paso)}</div><p class="muted">${fmt(t.resultado.fecha)}</p>` : `<p class="ph">Al cerrar la tesis.</p>`}</div>
+      <div class="block ${ae ? "" : "ph-block"}"><h3><span class="n">7</span>Autoevaluación</h3>
+        ${ae ? `<div class="label">Cómo pude pronosticar mejor</div>${list(ae.mejor_pronostico)}<div class="label">Qué se me escapó</div>${list(ae.se_escapo)}<div class="label">Qué ajusto</div>${list(ae.ajustes)}`
+          : `<p class="ph">Al cerrar: qué pude pronosticar mejor y qué se me escapó.</p>`}</div>
     </section>
 
-    <section class="part ${t.resultado ? "" : "pending"}">
-      <div class="part-h"><span class="n">5</span><h2>Resultado</h2></div>
-      ${t.resultado ? `<p><span class="v v-${t.estado}">${VEREDICTO[t.estado]}</span> <span class="muted">${fmt(t.resultado.fecha)}</span></p><div class="md">${md(t.resultado.que_paso)}</div>`
-        : `<p class="muted">Se completa al cerrar la tesis.</p>`}
-    </section>
+    ${(t.anexos || []).length ? `<div class="annex"><span class="muted">Anexos:</span>${t.anexos.map((a, i) => `<button type="button" data-annex="${i}">${esc(a.titulo)}</button>`).join("")}</div>
+    <div id="annex-view"></div>` : ""}`;
 
-    <section class="part ${ae ? "" : "pending"}">
-      <div class="part-h"><span class="n">6</span><h2>Autoevaluación</h2></div>
-      ${ae ? `<div class="ae">
-          <div><div class="label">Cómo pude pronosticar mejor</div>${list(ae.mejor_pronostico)}</div>
-          <div><div class="label">Qué se me escapó</div>${list(ae.se_escapo)}</div>
-          <div><div class="label">Qué ajusto</div>${list(ae.ajustes)}</div></div>`
-        : `<p class="muted">Se completa al cerrar la tesis: qué pude haber pronosticado mejor y qué se escapó de mi visión.</p>`}
-    </section>
-
-    ${(t.anexos || []).map(a => `<details class="sec"><summary>${esc(a.titulo)}<small>anexo</small></summary><div class="sec-body md">${md(a.contenido)}</div></details>`).join("")}
-    </div>`;
-  // Escritorio: dos columnas independientes (1·3 | 2·4); en celular se conserva el orden 1–6.
-  const g = $(".tgrid"), p = [...g.querySelectorAll(":scope > .part")];
-  p.forEach((el, i) => el.style.order = i + 1);
-  const L = document.createElement("div"), R = document.createElement("div");
-  L.className = R.className = "col";
-  L.append(p[0], p[2]); R.append(p[1], p[3]);
-  g.prepend(L, R);
+  document.querySelectorAll("[data-annex]").forEach(b => b.addEventListener("click", () => {
+    const a = t.anexos[+b.dataset.annex], on = b.classList.toggle("on");
+    document.querySelectorAll("[data-annex]").forEach(x => x !== b && x.classList.remove("on"));
+    $("#annex-view").innerHTML = on ? `<section class="block"><h3>${esc(a.titulo)}</h3><div class="md">${md(a.contenido)}</div></section>` : "";
+  }));
 }
 
 // ---------- Calibración ----------
