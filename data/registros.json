@@ -59,6 +59,10 @@
       "autoevaluacion": null,
       "anexos": [
         {
+          "titulo": "⚠️ Tema sin asimilar (16-dic-2026)",
+          "contenido": "Daniel quedó perdido en **spreads y calificaciones crediticias**: cómo se lee un spread contra su índice de calificación (BBB, BB, alto rendimiento), por qué el CDS no equivale al spread del bono, y cómo se usa la calificación como línea de alarma. Repasarlo con sus propios números (como Mental Finance) antes de la revisión de marzo; hasta entonces, la lectura de c1 y r1 no es del todo suya."
+        },
+        {
           "titulo": "Notas de medición",
           "contenido": "- El CDS no es lo mismo que el spread del bono, y las coberturas de bancos e inversionistas pueden inflarlo por encima del riesgo real de impago. Por eso la línea BB se compara contra el spread del bono, no contra el CDS.\n- Índices de referencia (FRED): BBB `BAMLC0A4CBBB` (1.21% el 10-dic), BB `BAMLH0A1HYBB` (2.41% el 15-dic), alto rendimiento `BAMLH0A0HYM2` (3.85% el 14-dic).\n- No se encontró lectura reciente propia de Microsoft."
         },
