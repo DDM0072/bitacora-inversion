@@ -29,7 +29,7 @@
           "id": "c1",
           "tipo": "confirma",
           "texto": "El spread de Oracle se abre más",
-          "umbral": "CDS 5 años arriba de ~385 pb y brecha sobre el índice BBB mayor a ~2.6 pts (cifra exacta por definir)",
+          "umbral": "Línea de alarma (ancla de mercado, no inventada): spread del bono de Oracle al nivel de los bonos BB (índice BB ~241 pb el 15-dic-2026). Ahí el mercado ya la trata como basura aunque siga BBB-. Pendiente: medir el spread de su bono; el CDS (~385 pb) no sirve para esta comparación.",
           "estado": "pendiente"
         },
         {
@@ -60,7 +60,11 @@
       "anexos": [
         {
           "titulo": "Notas de medición",
-          "contenido": "- El CDS no es lo mismo que el spread del bono, y las coberturas de bancos e inversionistas pueden inflarlo por encima del riesgo real de impago.\n- Oracle (grado de inversión) se compara contra el índice BBB (FRED `BAMLC0A4CBBB`); CoreWeave contra alto rendimiento (`BAMLH0A0HYM2`).\n- No se encontró lectura reciente propia de Microsoft."
+          "contenido": "- El CDS no es lo mismo que el spread del bono, y las coberturas de bancos e inversionistas pueden inflarlo por encima del riesgo real de impago. Por eso la línea BB se compara contra el spread del bono, no contra el CDS.\n- Índices de referencia (FRED): BBB `BAMLC0A4CBBB` (1.21% el 10-dic), BB `BAMLH0A1HYBB` (2.41% el 15-dic), alto rendimiento `BAMLH0A0HYM2` (3.85% el 14-dic).\n- No se encontró lectura reciente propia de Microsoft."
+        },
+        {
+          "titulo": "Por qué el spread importa para las acciones",
+          "contenido": "- **Lo que exige el comprador = tasa del gobierno + premio por riesgo.** En deuda ese premio es el spread (se observa directo en la tasa del bono); en acciones se estima con la beta (CAPM), porque el accionista no tiene un pago prometido.\n- **Múltiplo = 1 / (lo exigido − el crecimiento).** Si suben las tasas, cae el precio aunque la utilidad no cambie (ejemplo: de 10% a 12% exigido con 5% de crecimiento, el precio cae ~29%). Eso explica la caída desde octubre: subió lo exigido, no se enfermó el negocio.\n- **Si sube solo el spread de una empresa, el mercado duda de ella en particular,** no de las tasas.\n- **Contagio:** todos apuestan al mismo gasto en IA; si a Oracle no le sale, el mercado duda de los demás aunque estén sanos.\n- **Alarma temprana:** el acreedor cobra antes que el accionista. Si el acreedor ya está nervioso (spread abriéndose), el accionista debería estarlo más."
         }
       ]
     },
