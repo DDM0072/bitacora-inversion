@@ -570,10 +570,6 @@
     {
       "concepto": "Caro no es eficiente",
       "clic": "El precio del metro cuadrado no dice si la casa está bien construida. El múltiplo mide precio; la eficiencia, el margen y el ROIC."
-    },
-    {
-      "concepto": "Múltiplo de salida",
-      "clic": "Rento una casa 10 años y luego la vendo. El múltiplo de salida sirve para estimar ese precio de venta."
     }
   ]
 }
