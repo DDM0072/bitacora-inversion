@@ -6,7 +6,7 @@ Sitio estático (GitHub Pages) con las tesis de Daniel: qué pasaba, a qué tesi
 Código, datos, este archivo y cualquier log se mantienen mínimos. Antes de cerrar cada cambio: eliminar lo que ya no se usa o dejó de ser vigente, no duplicar información entre archivos, y preferir editar a agregar.
 
 ## Archivos
-- `data/registros.json` — único lugar de los datos (lista `tesis`).
+- `data/registros.json` — único lugar de los datos (lista `tesis`; y `conceptos`: `{ "concepto", "clic" }`, 2-3 renglones con la analogía o frase que le hizo sentido a Daniel, solo si él lo confirmó).
 - `index.html`, `app.js`, `styles.css`, `marked.min.js` — el sitio; tocar solo si Daniel pide cambios. Al cambiarlos, subir `?v=` en `index.html`.
 - `analisis/` — scripts y datos de apoyo (precios y múltiplos semanales vía GitHub Actions; las empresas de la pestaña Múltiplos se editan en `GRUPOS` de `descargar_multiplos.py`; hacer `git pull` antes de `push`).
 - Contraseña: `PASS_HASH` (SHA-256) en `app.js`.

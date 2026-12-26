@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-17",
+  "actualizado": "2026-12-25",
   "tesis": [
     {
       "id": "2026-12-contagio-credito-centros-datos",
@@ -548,6 +548,32 @@
         }
       ],
       "proximo": "Definir los umbrales de r1 y r2 y validar con precios históricos (analisis/datos/precios.csv)."
+    }
+  ],
+  "conceptos": [
+    {
+      "concepto": "Múltiplo",
+      "clic": "Como un depa en renta: 1 ÷ múltiplo es lo que rinde hoy. Lo que falta para lo que exijo es el crecimiento que el precio ya supone."
+    },
+    {
+      "concepto": "Acción sin crecimiento",
+      "clic": "Es un bono perpetuo: paga lo mismo cada año, para siempre. Lo que pago de más es por crecimiento."
+    },
+    {
+      "concepto": "EV/EBITDA",
+      "clic": "Es el precio por metro cuadrado de un negocio: cuánto pago por cada peso que genera. Solo sirve contra negocios parecidos."
+    },
+    {
+      "concepto": "EV/EBITDA o P/E",
+      "clic": "EV/EBITDA me dice qué tan caro está el negocio contra sus pares. P/E me dice la recuperación o el rendimiento para mí."
+    },
+    {
+      "concepto": "Caro no es eficiente",
+      "clic": "El precio del metro cuadrado no dice si la casa está bien construida. El múltiplo mide precio; la eficiencia, el margen y el ROIC."
+    },
+    {
+      "concepto": "Múltiplo de salida",
+      "clic": "Rento una casa 10 años y luego la vendo. El múltiplo de salida sirve para estimar ese precio de venta."
     }
   ]
 }

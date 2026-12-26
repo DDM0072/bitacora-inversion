@@ -1,4 +1,4 @@
-// Bitácora de inversión — sitio estático. Los datos viven en data/registros.json (lista "tesis").
+// Bitácora de inversión — sitio estático. Los datos viven en data/registros.json (listas "tesis" y "conceptos").
 const PASS_HASH = "3ef3e6e542039b668d905faae284e1bb05b538834482c17b66b7d320a16a01fb"; // SHA-256 de la contraseña
 const KEY = "bitacora-ok";
 const state = { data: null };
@@ -84,11 +84,12 @@ if (unlocked()) start();
 
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
-  const tab = ["calibracion", "multiplos"].find(x => h.startsWith(x)) || "tesis";
+  const tab = ["calibracion", "multiplos", "conceptos"].find(x => h.startsWith(x)) || "tesis";
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === tab));
   if (h.startsWith("t/")) renderThesis(decodeURIComponent(h.slice(2)));
   else if (tab === "calibracion") renderCalibration();
   else if (tab === "multiplos") renderMultiples();
+  else if (tab === "conceptos") renderConcepts();
   else renderHome();
   window.scrollTo(0, 0);
 }
@@ -244,6 +245,13 @@ async function renderMultiples() {
     <table class="mx"><thead><tr><th>Empresa</th><th>EV/ EBITDA</th><th>P/E</th><th>Deuda/ EBITDA</th><th>Crec. esp.</th>${cols > 5 ? "<th>Vs. su historia</th>" : ""}</tr></thead>
       <tbody>${[...new Set(now.map(r => r.grupo))].map(group).join("")}</tbody></table>
     <p class="muted">El color compara con la mediana de su industria e indica dónde mirar, no qué comprar: a más intensidad, mayor diferencia (desde 10%). Deuda neta: negativa = más efectivo que deuda. Crecimiento: utilidad por acción esperada para el próximo año fiscal. n. d.: sin dato o utilidad negativa.${cols > 5 ? " Vs. su historia: EV/EBITDA contra su propia mediana." : ""}</p>`;
+}
+
+// ---------- Conceptos ----------
+function renderConcepts() {
+  $("#view").innerHTML = `
+    <section class="hero"><h1>Conceptos</h1><p>Lo que no me quedaba claro y la idea que hizo que tuviera sentido.</p></section>
+    <div class="list concepts">${(state.data.conceptos || []).map(c => `<article class="step"><h2>${esc(c.concepto)}</h2><p>${esc(c.clic)}</p></article>`).join("")}</div>`;
 }
 
 // ---------- Calibración ----------
