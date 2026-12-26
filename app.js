@@ -242,9 +242,10 @@ async function renderMultiples() {
   $("#view").innerHTML = `
     <div class="mxbar"><h1>Múltiplos</h1><span class="muted">Consumo básico · ${fmt(fecha)}</span>
       <span class="key"><i class="lo"></i>Más barata</span><span class="key"><i class="hi"></i>Más cara<span class="wide"> que la mediana de su industria</span></span></div>
-    <table class="mx"><thead><tr><th>Empresa</th><th>EV/ EBITDA</th><th>P/E</th><th>Deuda/ EBITDA</th><th>Crec. esp.</th>${cols > 5 ? "<th>Vs. su historia</th>" : ""}</tr></thead>
+    <table class="mx"><thead><tr><th>Empresa</th><th>EV/ EBITDA</th><th>P/E</th><th>Deuda neta/ EBITDA</th><th>Crec. esp.</th>${cols > 5 ? "<th>Vs. su historia</th>" : ""}</tr></thead>
       <tbody>${[...new Set(now.map(r => r.grupo))].map(group).join("")}</tbody></table>
-    <p class="muted">El color compara con la mediana de su industria e indica dónde mirar, no qué comprar: a más intensidad, mayor diferencia (desde 10%). Deuda neta: negativa = más efectivo que deuda. Crecimiento: utilidad por acción esperada para el próximo año fiscal. n. d.: sin dato o utilidad negativa.${cols > 5 ? " Vs. su historia: EV/EBITDA contra su propia mediana." : ""}</p>`;
+    <p class="muted">El color compara con la mediana de su industria e indica dónde mirar, no qué comprar: a más intensidad, mayor diferencia (desde 10%). n. d.: sin dato o utilidad negativa.${cols > 5 ? " Vs. su historia: EV/EBITDA contra su propia mediana." : ""}</p>
+    <p class="muted"><b>Yahoo Finance, sin recalcular:</b> EV/EBITDA y P/E (últimos 12 meses; utilidad contable, con extraordinarios) y crecimiento esperado (consenso de analistas: utilidad por acción del próximo año fiscal contra el actual). <b>Cálculo propio con datos de Yahoo:</b> medianas, colores y deuda neta/EBITDA = (deuda total − efectivo e inversiones de corto plazo) ÷ EBITDA; negativa = más efectivo que deuda.</p>`;
 }
 
 // ---------- Conceptos ----------
