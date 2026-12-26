@@ -135,6 +135,16 @@ table.watch{width:100%;border-collapse:collapse;font-size:.93rem}
 .md th{background:var(--surface-2);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
 .md code{background:var(--accent-soft);padding:1px 5px;border-radius:4px;font-size:.88em}
 
+/* Múltiplos */
+.mxbox{margin:0;padding:4px 12px}
+.mx{width:100%;table-layout:fixed;border-collapse:collapse;font-size:.93rem;font-variant-numeric:tabular-nums}
+.mx th{font-size:.74rem;color:var(--muted);text-align:right;vertical-align:bottom;padding:8px 4px}
+.mx td{text-align:right;padding:9px 4px;border-top:1px solid var(--line)}
+.mx th:first-child,.mx td:first-child{text-align:left;width:26%}
+.hi{color:var(--warn);font-weight:700;background:color-mix(in srgb,var(--warn) 14%,transparent)}
+.hi.key{padding:1px 8px;border-radius:4px}
+.mx .med td{color:var(--muted)}
+
 /* Calibración */
 .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
 .cal div{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
@@ -145,4 +155,4 @@ a.lesson ul{margin:4px 0 8px;padding-left:20px}
 
 @media (max-width:900px){.flow,.bottom,.qa{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:28px}.qa .side{align-items:flex-start;text-align:left}}
 @media (max-width:560px){.watch thead{display:none}.watch tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.watch td{padding:0;border:0}.watch td:nth-child(1){grid-column:1/-1}.watch td:nth-child(5){grid-column:2;grid-row:2}.watch td:nth-child(3)::before{content:"Umbral: ";color:var(--muted);font-weight:400}.watch td:nth-child(4)::before{content:"Último dato: ";color:var(--muted)}.crow{grid-template-columns:auto 1fr}.crow .nowrap{display:none}.cal{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.brand-text{display:none}.topbar{padding:0 10px}.topbar nav a{padding:0 10px}}
+@media (max-width:480px){.mxbox{padding:2px 8px}.mx{font-size:.8rem}.mx th{font-size:.68rem}.brand-text{display:none}.topbar{padding:0 10px}.topbar nav a{padding:0 10px}}

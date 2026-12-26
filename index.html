@@ -10,7 +10,7 @@
   if(!t)t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
   document.documentElement.dataset.theme=t;})();
 </script>
-<link rel="stylesheet" href="styles.css?v=14">
+<link rel="stylesheet" href="styles.css?v=15">
 <script src="marked.min.js"></script>
 </head>
 <body>
@@ -32,6 +32,7 @@
     <div class="right">
       <nav>
         <a href="#/" data-nav="tesis">Tesis</a>
+        <a href="#/multiplos" data-nav="multiplos">Múltiplos</a>
         <a href="#/calibracion" data-nav="calibracion">Calibración</a>
       </nav>
       <button class="theme-btn" type="button" data-theme-toggle aria-label="Cambiar entre modo claro y oscuro"></button>
@@ -40,6 +41,6 @@
   <main id="view"></main>
   <footer class="foot">Actualizado <span id="updated"></span></footer>
 </div>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

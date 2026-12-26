@@ -84,10 +84,11 @@ if (unlocked()) start();
 
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
-  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on",
-    (a.dataset.nav === "calibracion") === h.startsWith("calibracion")));
+  const tab = ["calibracion", "multiplos"].find(x => h.startsWith(x)) || "tesis";
+  document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === tab));
   if (h.startsWith("t/")) renderThesis(decodeURIComponent(h.slice(2)));
-  else if (h.startsWith("calibracion")) renderCalibration();
+  else if (tab === "calibracion") renderCalibration();
+  else if (tab === "multiplos") renderMultiples();
   else renderHome();
   window.scrollTo(0, 0);
 }
@@ -201,6 +202,42 @@ function renderThesis(id) {
     document.querySelectorAll("[data-annex]").forEach(x => x !== b && x.classList.remove("on"));
     $("#annex-view").innerHTML = on ? `<section class="block"><h3>${esc(a.titulo)}</h3><div class="md">${md(a.contenido)}</div></section>` : "";
   }));
+}
+
+// ---------- Múltiplos (analisis/datos/multiplos.csv: una lectura semanal por empresa) ----------
+const median = xs => { const s = xs.filter(x => x != null).sort((a, b) => a - b), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
+const MIN_HIST = 12; // lecturas necesarias para comparar contra su propia historia
+async function renderMultiples() {
+  $("#view").innerHTML = `<p class="empty">Cargando…</p>`;
+  let rows;
+  try {
+    const res = await fetch("analisis/datos/multiplos.csv?v=" + Date.now());
+    if (!res.ok) throw 0;
+    const [head, ...lines] = (await res.text()).trim().split(/\r?\n/).map(l => l.split(","));
+    rows = lines.map(l => Object.fromEntries(head.map((k, i) => [k, i < 4 ? l[i] : l[i] ? +l[i] : null])));
+  } catch { rows = []; }
+  if (!location.hash.startsWith("#/multiplos")) return;
+  if (!rows.length) { $("#view").innerHTML = `<p class="empty">No se pudieron cargar los múltiplos.</p>`; return; }
+  const fecha = rows.map(r => r.fecha).sort().pop(), now = rows.filter(r => r.fecha === fecha);
+  const n = (x, u = "x") => x == null ? "n. d." : x.toFixed(1).replace("-", "−") + u;
+  const hist = r => {
+    const h = rows.filter(x => x.ticker === r.ticker && x.ev_ebitda != null).map(x => x.ev_ebitda);
+    if (h.length < MIN_HIST || r.ev_ebitda == null) return "—";
+    const d = Math.round(100 * (r.ev_ebitda / median(h) - 1));
+    return (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d) + "%";
+  };
+  const table = g => {
+    const xs = now.filter(r => r.grupo === g), me = median(xs.map(r => r.ev_ebitda)), mp = median(xs.map(r => r.pe));
+    const cell = (x, m) => `<td class="${x != null && x > m * 1.1 ? "hi" : ""}">${n(x)}</td>`;
+    return `<h2 class="group">${esc(g)}</h2><div class="block mxbox"><table class="mx">
+      <thead><tr><th>Empresa</th><th>EV/ EBITDA</th><th>P/E</th><th>Deuda/ EBITDA</th><th>Crec. esp.</th><th>Vs. su historia</th></tr></thead>
+      <tbody>${xs.map(r => `<tr><td>${esc(r.empresa)}</td>${cell(r.ev_ebitda, me)}${cell(r.pe, mp)}<td>${n(r.deuda_ebitda)}</td><td>${n(r.crecimiento, "%")}</td><td>${hist(r)}</td></tr>`).join("")}
+      <tr class="med"><td>Mediana</td><td>${n(me)}</td><td>${n(mp)}</td><td></td><td></td><td></td></tr></tbody></table></div>`;
+  };
+  $("#view").innerHTML = `
+    <section class="hero"><h1>Múltiplos</h1><p>Consumo básico · lectura del ${fmt(fecha)}. Dónde mirar, no qué comprar: ¿qué justifica la diferencia?</p></section>
+    ${[...new Set(now.map(r => r.grupo))].map(table).join("")}
+    <p class="muted"><span class="hi key">Color</span> más de 10% arriba de la mediana de su grupo. Deuda neta: negativa = más efectivo que deuda. Crecimiento: utilidad por acción esperada para el próximo año fiscal. Vs. su historia: EV/EBITDA contra su propia mediana, desde ${MIN_HIST} lecturas semanales. n. d.: sin dato o utilidad negativa.</p>`;
 }
 
 // ---------- Calibración ----------
