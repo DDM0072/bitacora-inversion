@@ -226,18 +226,24 @@ async function renderMultiples() {
     const d = Math.round(100 * (r.ev_ebitda / median(h) - 1));
     return (d > 0 ? "+" : d < 0 ? "−" : "") + Math.abs(d) + "%";
   };
-  const table = g => {
+  const cols = now.some(r => hist(r) !== "—") ? 6 : 5; // "Vs. su historia" aparece cuando hay lecturas suficientes
+  const cell = (x, m) => {
+    const d = x == null ? 0 : 100 * (x / m - 1);
+    const heat = Math.abs(d) > 10 ? ` style="background:color-mix(in srgb,var(${d > 0 ? "--warn" : "--accent"}) ${Math.round(Math.min(45, Math.abs(d) * .7))}%,var(--surface))"` : "";
+    return `<td class="heat"${heat}>${n(x)}</td>`;
+  };
+  const group = g => {
     const xs = now.filter(r => r.grupo === g), me = median(xs.map(r => r.ev_ebitda)), mp = median(xs.map(r => r.pe));
-    const cell = (x, m) => `<td class="${x != null && x > m * 1.1 ? "hi" : ""}">${n(x)}</td>`;
-    return `<h2 class="group">${esc(g)}</h2><div class="block mxbox"><table class="mx">
-      <thead><tr><th>Empresa</th><th>EV/ EBITDA</th><th>P/E</th><th>Deuda/ EBITDA</th><th>Crec. esp.</th><th>Vs. su historia</th></tr></thead>
-      <tbody>${xs.map(r => `<tr><td>${esc(r.empresa)}</td>${cell(r.ev_ebitda, me)}${cell(r.pe, mp)}<td>${n(r.deuda_ebitda)}</td><td>${n(r.crecimiento, "%")}</td><td>${hist(r)}</td></tr>`).join("")}
-      <tr class="med"><td>Mediana</td><td>${n(me)}</td><td>${n(mp)}</td><td></td><td></td><td></td></tr></tbody></table></div>`;
+    return `<tr class="g"><th colspan="${cols}" scope="colgroup">${esc(g)}</th></tr>
+      ${xs.map(r => `<tr><th scope="row">${esc(r.empresa)}</th>${cell(r.ev_ebitda, me)}${cell(r.pe, mp)}<td>${n(r.deuda_ebitda)}</td><td>${n(r.crecimiento, "%")}</td>${cols > 5 ? `<td>${hist(r)}</td>` : ""}</tr>`).join("")}
+      <tr class="med"><th scope="row">Mediana</th><td>${n(me)}</td><td>${n(mp)}</td><td colspan="${cols - 3}"></td></tr>`;
   };
   $("#view").innerHTML = `
-    <section class="hero"><h1>Múltiplos</h1><p>Consumo básico · lectura del ${fmt(fecha)}. Dónde mirar, no qué comprar: ¿qué justifica la diferencia?</p></section>
-    ${[...new Set(now.map(r => r.grupo))].map(table).join("")}
-    <p class="muted"><span class="hi key">Color</span> más de 10% arriba de la mediana de su grupo. Deuda neta: negativa = más efectivo que deuda. Crecimiento: utilidad por acción esperada para el próximo año fiscal. Vs. su historia: EV/EBITDA contra su propia mediana, desde ${MIN_HIST} lecturas semanales. n. d.: sin dato o utilidad negativa.</p>`;
+    <section class="hero"><h1>Múltiplos</h1><p>Consumo básico · lectura del ${fmt(fecha)}</p></section>
+    <p class="mxkey"><span><i class="lo"></i>Más barata</span><span><i class="hi"></i>Más cara que la mediana de su industria</span></p>
+    <table class="mx"><thead><tr><th>Empresa</th><th>EV/ EBITDA</th><th>P/E</th><th>Deuda/ EBITDA</th><th>Crec. esp.</th>${cols > 5 ? "<th>Vs. su historia</th>" : ""}</tr></thead>
+      <tbody>${[...new Set(now.map(r => r.grupo))].map(group).join("")}</tbody></table>
+    <p class="muted">El color indica dónde mirar, no qué comprar: a más intensidad, mayor diferencia (desde 10%). Deuda neta: negativa = más efectivo que deuda. Crecimiento: utilidad por acción esperada para el próximo año fiscal. n. d.: sin dato o utilidad negativa.${cols > 5 ? " Vs. su historia: EV/EBITDA contra su propia mediana." : ""}</p>`;
 }
 
 // ---------- Calibración ----------
