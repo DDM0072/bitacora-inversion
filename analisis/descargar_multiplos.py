@@ -1,5 +1,5 @@
 """Agrega la lectura semanal de múltiplos (Yahoo Finance) a analisis/datos/multiplos.csv.
-Se ejecuta en GitHub Actions (ver .github/workflows/descargar-precios.yml)."""
+Se ejecuta en GitHub Actions (ver .github/workflows/descargar-multiplos.yml)."""
 import os
 from datetime import date
 import pandas as pd
