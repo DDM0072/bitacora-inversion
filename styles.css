@@ -142,12 +142,13 @@ table.watch{width:100%;border-collapse:collapse;font-size:.93rem}
 .mx{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:4px;font-size:1.3rem;font-variant-numeric:tabular-nums}
 .mx th{text-align:left;font-weight:600;line-height:1.25;overflow-wrap:break-word}
 .mx th:first-child{width:30%}
-.mx thead th{font-size:1rem;color:var(--muted);vertical-align:bottom;padding:8px 6px}
+.mx thead th,.mx .med>*{background:var(--accent-soft);border:1.5px solid var(--accent);border-radius:8px;color:var(--ink);font-weight:700}
+.mx thead th{font-size:1.1rem;vertical-align:middle;padding:12px}
 .mx thead th+th,.mx td{text-align:right}
 .mx td,.mx tbody th{padding:16px 12px;border-radius:8px;background:var(--surface)}
 .mx .heat{font-weight:700}
 .mx .g th{background:transparent;font-size:1.25rem;font-weight:700;padding:24px 4px 6px}
-.mx .med>*{background:transparent;color:var(--muted);font-size:1.1rem;font-weight:500;padding-block:8px}
+.mx .med td:last-child{background:none;border:0}
 
 /* Calibración */
 .cal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
@@ -159,4 +160,4 @@ a.lesson ul{margin:4px 0 8px;padding-left:20px}
 
 @media (max-width:900px){.flow,.bottom,.qa{grid-template-columns:1fr}.arrow{transform:rotate(90deg);height:28px}.qa .side{align-items:flex-start;text-align:left}}
 @media (max-width:560px){.watch thead{display:none}.watch tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}.watch td{padding:0;border:0}.watch td:nth-child(1){grid-column:1/-1}.watch td:nth-child(5){grid-column:2;grid-row:2}.watch td:nth-child(3)::before{content:"Umbral: ";color:var(--muted);font-weight:400}.watch td:nth-child(4)::before{content:"Último dato: ";color:var(--muted)}.crow{grid-template-columns:auto 1fr}.crow .nowrap{display:none}.cal{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:480px){.mx{font-size:min(1.06rem,4.35vw);border-spacing:2px;margin:0 -10px;width:calc(100% + 20px)}.mx thead th{font-size:min(.82rem,3.35vw);padding:8px 3px}.mx td,.mx tbody th{padding:15px 3px;border-radius:6px}.mx thead th:first-child{width:25%}.mx .g th{font-size:1.15rem;padding:22px 5px 6px}.mx .med>*{font-size:1rem;padding-block:8px}.brand-text{display:none}.topbar{padding:0 10px}.topbar nav a{padding:0 10px}}
+@media (max-width:480px){.mx{font-size:min(1.06rem,4.35vw);border-spacing:2px;margin:0 -10px;width:calc(100% + 20px)}.mx thead th{font-size:min(.84rem,3.4vw);padding:10px 2px;border-radius:6px}.mx td,.mx tbody th{padding:15px 3px;border-radius:6px}.mx thead th:first-child{width:25%}.mx .g th{font-size:1.15rem;padding:22px 5px 6px}.brand-text{display:none}.topbar{padding:0 10px}.topbar nav a{padding:0 10px}}
