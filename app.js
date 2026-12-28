@@ -253,7 +253,7 @@ async function renderMultiples() {
 }
 
 // ---------- Historial (práctica de lectura; los cambios, el P/E y el rendimiento se calculan aquí) ----------
-const PREGUNTAS = ["Qué me rinde hoy contra el bono y qué supone", "Qué lo movió y qué noticia lo explica", "Qué esperaba el mercado, qué cree ahora y con qué evidencia"];
+const PREGUNTAS = ["Qué tan caro está contra el bono y qué supone", "Qué lo movió y qué noticia lo explica", "Qué esperaba el mercado, qué cree ahora y con qué evidencia"];
 function renderHistory() {
   const chg = ([a, b]) => { const x = 100 * (b / a - 1); return `${x < 0 ? "−" : "+"}${Math.abs(x).toFixed(1)}%`; };
   const usd = x => "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -268,7 +268,7 @@ function renderHistory() {
         ${kpi("Utilidad por acción", chg(h.upa), `${d(h.upa)} · 12 meses`)}
         ${kpi("Utilidad sin extraord.", chg(h.upa_limpia), d(h.upa_limpia))}
         ${kpi("P/E", chg(tot), `${x(tot)} · sin extraord. ${chg(lim)}`)}
-        ${kpi("Rinde hoy", (100 / tot[1]).toFixed(1) + "%", `bono a 10 años ${h.bono.map(b => b.toFixed(2) + "%").join(" → ")}`)}
+        ${kpi("Utilidad ÷ precio", (100 / tot[1]).toFixed(1) + "%", `bono a 10 años ${h.bono.map(b => b.toFixed(2) + "%").join(" → ")}`)}
         ${kpi("EV/EBITDA", h.ev_ebitda[0].toFixed(1) + "x", `mediana de su industria ${h.ev_ebitda[1].toFixed(1)}x`)}
         ${kpi("Sus pares", chg([1, median(pares.map(([, p]) => p[1] / p[0]))]), `mediana · ${pares.map(([n, p]) => `${esc(n)} ${chg(p)}`).join(" · ")}`)}
       </div>

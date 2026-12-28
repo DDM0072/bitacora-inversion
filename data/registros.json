@@ -3,7 +3,7 @@
   "rumbo": {
     "rumbo": "Decidir a qué precio Coca-Cola me rinde al menos 8% anual en los próximos 5 años.",
     "uso": "práctica",
-    "ahora": "Fijar cuánto puede subir sus precios al año.",
+    "ahora": "Definir cuánto del 2.5% que se pierde entre ventas y utilidad se repetirá.",
     "termina": "Tenga escritos mi precio de compra, mi confianza y qué me haría cambiar de opinión. Fecha límite: 15 de enero de 2027, con lo que tenga."
   },
   "tesis": [
@@ -26,12 +26,12 @@
           "contenido": "| | 2021 | 2022 | 2023 | 2024 | 2025 | Promedio |\n|---|---|---|---|---|---|---|\n| Volumen | 9% | 5% | 2% | 2% | 1% | 3.8% |\n| Precio/mezcla | 6% | 11% | 10% | 11% | 4% | 8.4% |\n| Orgánico | 15% | 16% | 12% | 13% | 5% | 12.2% |\n\nEl volumen de 2021 está sesgado por la reapertura tras el confinamiento."
         },
         {
-          "titulo": "Sensibilidad al rendimiento exigido (Gordon, UPA $3.39, crecimiento 4.5%)",
-          "contenido": "| Exigido | Valor aprox. | Contra ~$93 |\n|---|---|---|\n| 6.07% (CAPM) | ~$216 | Muy barata |\n| 7% | ~$136 | Barata |\n| 8% | ~$97 | Precio justo |\n\nExigido y crecimiento están tan cerca que cada décima mueve mucho el valor: la conclusión depende más de cuánto se le exige que de cuánto crece."
+          "titulo": "Corrección del método y avance (28-dic-2026)",
+          "contenido": "El cálculo original sumaba el rendimiento de utilidades al crecimiento. La norma es dividendo + crecimiento ± cambio de múltiplo, porque parte de la utilidad se queda en el negocio.\n\n**Pronóstico de Daniel (provisional):** volumen 2% + precio/mezcla 2.5% − 2.5% (dólar y otros) = 2% anual.\n\n| | Con utilidades (antes) | Corregido |\n|---|---|---|\n| Lo que recibo al año a ~$93 | 3.6% | 2.3% (dividendo) |\n| Rendimiento con 2% de crecimiento | ~5.6% | ~4.3% |\n| Crecimiento necesario para 8% | 4.4% | ~5.7% |\n| Periodos de 5 años que lo lograron (2012–2025) | 4 de 9 | 2 de 9 |\n| Precio para ganar 8% con 2% de crecimiento | ~$57 | ~$51 con flujo libre; ~$36 solo con dividendo |\n\nSupone múltiplo constante. Datos: dividendo 2026 $2.12 por acción; flujo libre 2026 de al menos $13.0 mil millones (guía) entre ~4.3 mil millones de acciones = ~$3.02. El precio usa flujo libre porque KO genera más efectivo del que reparte."
         }
       ],
       "pregunta": "¿A ~$93, Coca-Cola (KO) paga el 8% anual que le exijo?",
-      "respuesta": "Sí, ~8% al año, si su utilidad por acción comparable crece al menos 4.4% anual.",
+      "respuesta": "En revisión: sumaba la utilidad completa como si se recibiera. Con dividendos, a ~$93 da ~4.3% anual, no 8%.",
       "metricas": [
         {
           "etiqueta": "Precio",
@@ -141,7 +141,7 @@
           "ultimo_fecha": "reporte 4T-26"
         }
       ],
-      "proximo": "Reporte 4T-2026 (~mediados de feb-2027): solo ver la dirección de volumen, precio/mezcla y UPA comparable contra 2%, 2.5% y 4.4%; no confirma ni refuta.",
+      "proximo": "Definir cuánto del descuento de 2.5% se repetirá; con eso, fijar precio de compra, cerrar esta tesis y abrir la nueva.",
       "uso": "práctica"
     },
     {
@@ -169,7 +169,7 @@
         }
       ],
       "pregunta": "¿A ~$1,049, Costco le gana a QQQ a cinco años como pieza extra del portafolio?",
-      "respuesta": "No: rinde menos que QQQ. Se vuelve atractiva cerca de $900 o menos.",
+      "respuesta": "En revisión: rinde menos que QQQ, pero el valor de ~$900 usó utilidades en vez de flujo libre y está inflado. No usarlo como precio de compra.",
       "metricas": [
         {
           "etiqueta": "Precio",
@@ -287,7 +287,7 @@
   "conceptos": [
     {
       "concepto": "Múltiplo",
-      "clic": "Como un depa en renta: 1 ÷ múltiplo es lo que rinde hoy. Lo que falta para lo que exijo es el crecimiento que el precio ya supone."
+      "clic": "Como un depa en renta: 1 ÷ múltiplo me dice qué tan caro pago lo que gana. No es lo que recibo, porque parte se queda en el negocio. Recibo el dividendo; lo que falta para lo que exijo es el crecimiento que el precio ya supone."
     },
     {
       "concepto": "Acción sin crecimiento",
@@ -299,7 +299,7 @@
     },
     {
       "concepto": "EV/EBITDA o P/E",
-      "clic": "EV/EBITDA me dice qué tan caro está el negocio contra sus pares. P/E me dice la recuperación o el rendimiento para mí."
+      "clic": "EV/EBITDA me dice qué tan caro está el negocio contra sus pares. P/E me dice cuánto pago por la utilidad que me toca como accionista."
     },
     {
       "concepto": "Caro no es eficiente",
