@@ -1,4 +1,4 @@
-"""Agrega la lectura semanal de múltiplos (Yahoo Finance) a analisis/datos/multiplos.csv.
+"""Agrega a analisis/datos/multiplos.csv la lectura de miércoles y viernes (Yahoo Finance).
 Se ejecuta en GitHub Actions (ver .github/workflows/descargar-multiplos.yml)."""
 import os
 from datetime import date
@@ -28,7 +28,8 @@ def leer(ticker):
     except Exception:
         crec = None
     return {"ev_ebitda": positivo(i.get("enterpriseToEbitda")), "pe": positivo(i.get("trailingPE")),
-            "deuda_ebitda": neta, "crecimiento": crec}
+            "deuda_ebitda": neta, "crecimiento": crec,
+            "precio": i.get("currentPrice"), "upa": i.get("trailingEps")}
 
 
 hoy, filas = date.today().isoformat(), []

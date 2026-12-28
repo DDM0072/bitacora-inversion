@@ -6,7 +6,7 @@ on:
       - ".github/workflows/descargar-multiplos.yml"
   workflow_dispatch:
   schedule:
-    - cron: "0 23 * * 5"   # cada viernes al cierre
+    - cron: "0 23 * * 3,5"   # miércoles y viernes, tras el cierre
 permissions:
   contents: write
 jobs:

@@ -205,9 +205,9 @@ function renderThesis(id) {
   }));
 }
 
-// ---------- Múltiplos (analisis/datos/multiplos.csv: una lectura semanal por empresa) ----------
+// ---------- Múltiplos (analisis/datos/multiplos.csv: dos lecturas por semana por empresa) ----------
 const median = xs => { const s = xs.filter(x => x != null).sort((a, b) => a - b), m = s.length >> 1; return s.length ? (s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2) : null; };
-const MIN_HIST = 12; // lecturas necesarias para comparar contra su propia historia
+const MIN_HIST = 24; // lecturas (~12 semanas) necesarias para comparar contra su propia historia
 async function renderMultiples() {
   $("#view").innerHTML = `<p class="empty">Cargando…</p>`;
   let rows;
