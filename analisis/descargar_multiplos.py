@@ -1,4 +1,4 @@
-"""Agrega a analisis/datos/multiplos.csv la lectura de miércoles y viernes (Yahoo Finance).
+"""Agrega a analisis/datos/multiplos.csv la lectura semanal (Yahoo Finance).
 Se ejecuta en GitHub Actions (ver .github/workflows/descargar-multiplos.yml)."""
 import os
 from datetime import date
