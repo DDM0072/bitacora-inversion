@@ -84,10 +84,10 @@ if (unlocked()) start();
 
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
-  const tab = ["calibracion", "multiplos", "historial", "conceptos"].find(x => h.startsWith(x)) || "tesis";
+  const tab = ["avance", "multiplos", "historial", "conceptos"].find(x => h.startsWith(x)) || "tesis";
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === tab));
   if (h.startsWith("t/")) renderThesis(decodeURIComponent(h.slice(2)));
-  else if (tab === "calibracion") renderCalibration();
+  else if (tab === "avance") renderProgress();
   else if (tab === "multiplos") renderMultiples();
   else if (tab === "historial") renderHistory();
   else if (tab === "conceptos") renderConcepts();
@@ -290,13 +290,40 @@ function renderConcepts() {
     <div class="list concepts">${(state.data.conceptos || []).map(c => `<article class="step"><h2>${esc(c.concepto)}</h2><p>${esc(c.clic)}</p></article>`).join("")}</div>`;
 }
 
-// ---------- Calibración ----------
-function renderCalibration() {
+// ---------- Avance (metas del proceso de inversión, sección C) y calibración ----------
+const METAS = { puente: 48, modelo: 8, caso: 4 };
+const PUNTOS = { // clave: [nombre, aciertos para cerrarlo, seguidos]
+  flujo: ["De utilidad a flujo libre", 5, true], piezas: ["Atribuir por piezas", 5, true], extraordinarios: ["Calidad de utilidades", 5, true],
+  roic: ["Crecimiento y ROIC", 3, true], tasa: ["Sensibilidad a la tasa", 3, true], tres_estados: ["Tres estados", 3, true],
+  concluir: ["Concluir y terminar", 6, false], credito: ["Crédito", 3, false] };
+const RAMAS = [["Valuación", "Ene–mar"], ["Finanzas corporativas y crédito", "Abr–jun"], ["Private equity y fusiones", "Jul–sep"], ["Cartera y patrimonio", "Oct–dic"]];
+function entregas() {
+  const d = state.data;
+  return [...(d.historial || []).filter(h => h.puente).map(h => ({ tipo: "puente", ...h.puente })),
+    ...(d.tesis || []).filter(t => t.modelo).map(t => ({ tipo: "modelo", ...t.modelo })), ...(d.entregas || [])]
+    .sort((a, b) => a.fecha.localeCompare(b.fecha));
+}
+function racha(k, xs) { // un error regresa a cero los "seguidos"; cerrado se queda cerrado
+  const [, meta, seguidos] = PUNTOS[k]; let n = 0;
+  for (const x of xs) { const ok = (x.puntos || {})[k]; if (n < meta && ok !== undefined) n = ok ? n + 1 : seguidos ? 0 : n; }
+  return n;
+}
+function renderProgress() {
   const closed = (state.data.tesis || []).filter(t => !isOpen(t));
   const n = k => closed.filter(t => t.estado === k).length;
+  const all = entregas(), ok = all.filter(x => x.en_fecha && x.sin_ayuda), ramas = state.data.ramas_aprobadas || [];
+  const frac = Math.min(1, Math.max(0, (Date.now() - new Date(2027, 0, 1)) / (new Date(2028, 0, 1) - new Date(2027, 0, 1))));
+  const kpi = (l, v, s) => `<div class="kpi"><span>${l}</span><b>${v}</b><small>${s}</small></div>`;
+  const meta = (t, l) => kpi(l, `${ok.filter(x => x.tipo === t).length} / ${METAS[t]}`, `ritmo a hoy: ${Math.floor(METAS[t] * frac)}`);
   $("#view").innerHTML = `
-    <section class="hero"><h1>Calibración</h1><p>Cómo se comparan mis tesis con lo que ocurrió, y qué aprendí de cada una.</p></section>
-    ${closed.length ? `
+    <section class="hero"><h1>Avance 2027</h1><p>Qué he entregado, qué puntos débiles he cerrado y qué ramas he aprobado.</p></section>
+    <div class="kpis">${meta("puente", "Puentes")}${meta("modelo", "Modelos")}${meta("caso", "Casos patrimoniales")}
+      ${kpi("Entregadas en fecha", all.length ? Math.round(100 * all.filter(x => x.en_fecha).length / all.length) + "%" : "n. d.", all.length ? `${all.length} entregas` : "sin entregas aún")}</div>
+    <p class="muted">Solo cuentan las entregas completas, en fecha y sin ayuda previa.</p>
+    <section class="block avance"><h2>Puntos débiles</h2>${Object.entries(PUNTOS).map(([k, [l, m, seg]]) => { const r = racha(k, ok);
+      return `<div class="punto"><span>${l}${r >= m ? " · <b>cerrado</b>" : ""}</span><span class="cuadros" role="img" aria-label="${r} de ${m}${seg ? " seguidos" : ""}">${Array.from({ length: m }, (_, i) => `<i class="${i < r ? "on" : ""}"></i>`).join("")}</span></div>`; }).join("")}</section>
+    <section class="block"><h2>Ramas aprobadas: ${ramas.length} de ${RAMAS.length}</h2><div class="kpis">${RAMAS.map(([r, q]) => kpi(q, ramas.includes(r) ? "Aprobada" : "Pendiente", r)).join("")}</div></section>
+    <section class="block"><h2>Calibración de tesis</h2>${closed.length ? `
       <div class="cal">
         <div><b>${n("confirmada")}</b><span>Confirmadas</span></div>
         <div><b>${n("mixta")}</b><span>Mixtas</span></div>
@@ -306,6 +333,6 @@ function renderCalibration() {
       ${closed.map(t => `<a class="lesson" href="#/t/${encodeURIComponent(t.id)}">
         <div class="tcard-top"><span class="v v-${t.estado}">${VEREDICTO[t.estado]}</span><b>${esc(t.titulo)}</b></div>
         ${list2("Qué se me escapó", (t.autoevaluacion || {}).se_escapo)}${list2("Qué ajusto", (t.autoevaluacion || {}).ajustes)}</a>`).join("")}`
-      : `<p class="empty">Aparece cuando cierres la primera tesis.</p>`}`;
+      : `<p class="empty">Aparece cuando cierres la primera tesis.</p>`}</section>`;
 }
 const list2 = (l, xs) => (xs && xs.length) ? `<div class="label">${l}</div><ul>${xs.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : "";

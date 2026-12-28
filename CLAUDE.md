@@ -40,6 +40,9 @@ Una por semana y por empresa, una industria a la vez; si una empresa de la matri
 - Claude da los datos; Daniel escribe sus tres líneas (preguntas en `PREGUNTAS` de `app.js`) antes de ver el contraste. Su lectura se guarda tal cual y no se corrige.
 - `upa` = 12 meses según reportes oficiales, no Yahoo (la cambia sin aviso); `upa_limpia` = sin extraordinarios. No usar cifras de las tesis.
 
+## Avance (metas y criterios: `claude/proceso-inversion.md`, sección C)
+La pestaña cuenta sola. Al revisar una entrega se agrega `{ "fecha", "en_fecha": bool, "sin_ayuda": bool, "puntos": { clave de PUNTOS: bool } }`: el puente como `puente` en su entrada de `historial`; el modelo de empresa como `modelo` en su tesis; los demás modelos y los casos patrimoniales en la lista `entregas` con `"tipo": "modelo | caso"`, sin ningún detalle del caso. En `puntos`, solo lo que esa entrega evaluó. `ramas_aprobadas`: nombres de `RAMAS`.
+
 ## Reglas de captura
 1. Solo tesis reales que Daniel trabajó; nada de relleno.
 2. `partida` no se reescribe. Si la tesis cambia de fondo, se cierra y se abre otra.

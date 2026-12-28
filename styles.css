@@ -156,6 +156,12 @@ table.watch{width:100%;border-collapse:collapse;font-size:.93rem}
 .mx .g th{background:transparent;font-size:1.25rem;font-weight:700;padding:24px 4px 6px}
 .mx .med td:last-child{background:none;border:0}
 
+/* Avance */
+.punto{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-top:1px solid var(--line,rgba(128,128,128,.25))}
+.cuadros{display:flex;gap:4px;flex:none}
+.cuadros i{width:14px;height:14px;border:1.5px solid currentColor;border-radius:3px;opacity:.45}
+.cuadros i.on{background:var(--accent);border-color:var(--accent);opacity:1}
+
 /* Historial */
 .hist summary{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;cursor:pointer}
 .hist h2{font-size:1.25rem}
