@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25",
+  "actualizado": "2026-12-28",
   "tesis": [
     {
       "id": "2026-12-ko-precio-justo",
@@ -296,6 +296,10 @@
     {
       "concepto": "Caro no es eficiente",
       "clic": "El precio del metro cuadrado no dice si la casa está bien construida. El múltiplo mide precio; la eficiencia, el margen y el ROIC."
+    },
+    {
+      "concepto": "Probabilidad",
+      "clic": "Tengo cierta confianza, con una razón, de que X va a pasar, y tomo Y acción según cuánto me dolería que no pase. Como manejar: casi seguro llego bien, pero me pongo el cinturón. 90% no es \"no falla\", es \"falla poco\"."
     }
   ]
 }
