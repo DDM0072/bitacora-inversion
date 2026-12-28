@@ -1,5 +1,11 @@
 {
   "actualizado": "2026-12-28",
+  "rumbo": {
+    "rumbo": "Decidir a qué precio Coca-Cola me rinde al menos 8% anual en los próximos 5 años.",
+    "uso": "práctica",
+    "ahora": "Fijar cuánto puede subir sus precios al año.",
+    "termina": "Tenga escritos mi precio de compra, mi confianza y qué me haría cambiar de opinión."
+  },
   "tesis": [
     {
       "id": "2026-12-ko-precio-justo",
@@ -135,7 +141,8 @@
           "ultimo_fecha": "reporte 4T-26"
         }
       ],
-      "proximo": "Reporte 4T-2026 (~mediados de feb-2027): solo ver la dirección de volumen, precio/mezcla y UPA comparable contra 2%, 2.5% y 4.4%; no confirma ni refuta."
+      "proximo": "Reporte 4T-2026 (~mediados de feb-2027): solo ver la dirección de volumen, precio/mezcla y UPA comparable contra 2%, 2.5% y 4.4%; no confirma ni refuta.",
+      "uso": "práctica"
     },
     {
       "id": "2026-12-costco-vs-qqq",
@@ -273,7 +280,8 @@
           "ultimo": "—"
         }
       ],
-      "proximo": "Revisión anual: 15-dic-2027."
+      "proximo": "Revisión anual: 15-dic-2027.",
+      "uso": "práctica"
     }
   ],
   "conceptos": [

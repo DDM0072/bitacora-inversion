@@ -100,7 +100,10 @@ function renderHome() {
   const all = state.data.tesis || [];
   const open = all.filter(isOpen).sort((a, b) => (overdue(b) - overdue(a)) || (a.proxima_revision || "").localeCompare(b.proxima_revision || ""));
   const closed = all.filter(t => !isOpen(t)).sort((a, b) => ((b.resultado || {}).fecha || "").localeCompare((a.resultado || {}).fecha || ""));
+  const r = state.data.rumbo, tag = u => u ? ` <span class="v st-pend">${esc(u)}</span>` : "";
   $("#view").innerHTML = `
+    ${r ? `<section class="block rumbo"><div class="label">Rumbo${tag(r.uso)}</div><h2>${esc(r.rumbo)}</h2>
+      <p><b>Ahora:</b> ${esc(r.ahora)}</p><p><b>Termina cuando:</b> ${esc(r.termina)}</p></section>` : ""}
     <section class="hero"><h1>Tesis</h1><p>Qué pensaba, con qué información, y qué pasó después.</p></section>
     <h2 class="group">Abiertas <span>${open.length}</span></h2>
     ${open.length ? `<div class="list">${open.map(openCard).join("")}</div>` : `<p class="empty">No hay tesis abiertas.</p>`}
@@ -109,7 +112,7 @@ function renderHome() {
 }
 function openCard(t) {
   return `<a class="tcard ${overdue(t) ? "due" : ""}" href="#/t/${encodeURIComponent(t.id)}">
-    <div class="tcard-top"><span class="v v-abierta">Abierta</span><span class="muted">${fmt(t.fecha)}</span>
+    <div class="tcard-top"><span class="v v-abierta">Abierta</span>${t.uso ? `<span class="v st-pend">${esc(t.uso)}</span>` : ""}<span class="muted">${fmt(t.fecha)}</span>
       <span class="spacer"></span>${overdue(t) ? `<span class="alert">Revisión vencida · ${fmt(t.proxima_revision)}</span>` : `<span class="muted">Próx. revisión ${fmt(t.proxima_revision)}</span>`}</div>
     <h3>${esc(t.pregunta || t.titulo)}</h3>
     <p class="tline">${esc(t.respuesta || "")}</p>

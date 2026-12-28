@@ -6,7 +6,7 @@ Sitio estático (GitHub Pages) con las tesis de Daniel: qué pasaba, a qué tesi
 Código, datos, este archivo y cualquier log se mantienen mínimos. Antes de cerrar cada cambio: eliminar lo que ya no se usa o dejó de ser vigente, no duplicar información entre archivos, y preferir editar a agregar.
 
 ## Archivos
-- `data/registros.json` — único lugar de los datos (lista `tesis`; y `conceptos`: `{ "concepto", "clic" }`, 2-3 renglones con la analogía o frase que le hizo sentido a Daniel, solo si él lo confirmó; e `historial`, ver abajo).
+- `data/registros.json` — único lugar de los datos (`rumbo`: la decisión en curso, `ahora` y `termina`; leerlo al abrir la sesión, señalar lo que no le responda y actualizar `ahora` al cerrar; el rumbo lo define Daniel; lista `tesis`; y `conceptos`: `{ "concepto", "clic" }`, 2-3 renglones con la analogía o frase que le hizo sentido a Daniel, solo si él lo confirmó; e `historial`, ver abajo).
 - `index.html`, `app.js`, `styles.css`, `marked.min.js` — el sitio; tocar solo si Daniel pide cambios. Al cambiarlos, subir `?v=` en `index.html`.
 - `analisis/` — scripts y datos de apoyo (múltiplos, precio y utilidad por acción cada viernes vía GitHub Actions; las empresas de la pestaña Múltiplos se editan en `GRUPOS` de `descargar_multiplos.py`; hacer `git pull` antes de `push`).
 - Contraseña: `PASS_HASH` (SHA-256) en `app.js`.
@@ -14,7 +14,7 @@ Código, datos, este archivo y cualquier log se mantienen mínimos. Antes de cer
 ## Una tesis (se lee: pregunta → cifras → partida → razonamiento → conclusión → qué vigilar)
 ```json
 {
-  "id": "AAAA-MM-tema", "titulo": "", "fecha": "AAAA-MM", "horizonte": "", "proxima_revision": "AAAA-MM-DD", "activos": [],
+  "id": "AAAA-MM-tema", "titulo": "", "fecha": "AAAA-MM", "horizonte": "", "proxima_revision": "AAAA-MM-DD", "activos": [], "uso": "práctica | portafolio",
   "estado": "abierta | confirmada | refutada | mixta",
   "pregunta": "Una línea", "respuesta": "Una línea: la tesis corta",
   "metricas": [ { "etiqueta": "", "valor": "estimado", "nota": "actual / fecha", "alerta": false } ],
