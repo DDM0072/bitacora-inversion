@@ -6,7 +6,7 @@ Sitio estático (GitHub Pages) con las tesis de Daniel: qué pasaba, a qué tesi
 Código, datos, este archivo y cualquier log se mantienen mínimos. Antes de cerrar cada cambio: eliminar lo que ya no se usa o dejó de ser vigente, no duplicar información entre archivos, y preferir editar a agregar.
 
 ## Archivos
-- `data/registros.json` — único lugar de los datos (lista `tesis`; y `conceptos`: `{ "concepto", "clic" }`, 2-3 renglones con la analogía o frase que le hizo sentido a Daniel, solo si él lo confirmó).
+- `data/registros.json` — único lugar de los datos (lista `tesis`; y `conceptos`: `{ "concepto", "clic" }`, 2-3 renglones con la analogía o frase que le hizo sentido a Daniel, solo si él lo confirmó; e `historial`, ver abajo).
 - `index.html`, `app.js`, `styles.css`, `marked.min.js` — el sitio; tocar solo si Daniel pide cambios. Al cambiarlos, subir `?v=` en `index.html`.
 - `analisis/` — scripts y datos de apoyo (múltiplos, precio y utilidad por acción cada viernes vía GitHub Actions; las empresas de la pestaña Múltiplos se editan en `GRUPOS` de `descargar_multiplos.py`; hacer `git pull` antes de `push`).
 - Contraseña: `PASS_HASH` (SHA-256) en `app.js`.
@@ -33,6 +33,12 @@ Código, datos, este archivo y cualquier log se mantienen mínimos. Antes de cer
 }
 ```
 Textos cortos: cifras en `metricas`, hechos en `partida`, la cadena de cálculo en `razonamiento` (cada paso con su valor). Nada de párrafos largos fuera de `conclusion` y anexos. `alerta: true` cuando el dato actual se aleja del estimado.
+
+## Una entrada de `historial` (práctica de lectura de múltiplos, no tesis)
+Una por semana y por empresa, una industria a la vez; si una empresa de la matriz reporta esa semana, va primero. La ventana va del cierre previo a su último reporte al cierre más reciente.
+`{ "empresa", "ticker", "grupo", "desde", "hasta", "precio": [antes, después], "upa": [], "upa_limpia": [], "bono": [], "ev_ebitda": [empresa, mediana], "pares": { "Nombre": [antes, después] }, "noticia", "lectura": [3], "contraste": [3], "fuentes" }`
+- Claude da los datos; Daniel escribe sus tres líneas (preguntas en `PREGUNTAS` de `app.js`) antes de ver el contraste. Su lectura se guarda tal cual y no se corrige.
+- `upa` = 12 meses según reportes oficiales, no Yahoo (la cambia sin aviso); `upa_limpia` = sin extraordinarios. No usar cifras de las tesis.
 
 ## Reglas de captura
 1. Solo tesis reales que Daniel trabajó; nada de relleno.

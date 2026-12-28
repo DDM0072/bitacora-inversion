@@ -301,5 +301,60 @@
       "concepto": "Probabilidad",
       "clic": "Tengo cierta confianza, con una razón, de que X va a pasar, y tomo Y acción según cuánto me dolería que no pase. Como manejar: casi seguro llego bien, pero me pongo el cinturón. 90% no es \"no falla\", es \"falla poco\"."
     }
+  ],
+  "historial": [
+    {
+      "empresa": "Costco",
+      "ticker": "COST",
+      "grupo": "Autoservicio",
+      "desde": "2026-12-10",
+      "hasta": "2026-12-24",
+      "precio": [
+        1066.32,
+        1051.81
+      ],
+      "upa": [
+        20.76,
+        21.92
+      ],
+      "upa_limpia": [
+        20.61,
+        21.17
+      ],
+      "bono": [
+        4.93,
+        5.03
+      ],
+      "ev_ebitda": [
+        31.36,
+        16.45
+      ],
+      "pares": {
+        "Walmart": [
+          124.62,
+          124.71
+        ],
+        "Target": [
+          164.99,
+          157.95
+        ],
+        "Kroger": [
+          67.63,
+          69.17
+        ]
+      },
+      "noticia": "Reporte trimestral (10 dic, al cierre): ventas +12.7% y utilidad de $5.66 por acción, $4.93 sin extraordinarios contra $4.92 esperados. El 14 dic Jefferies quitó su recomendación de compra.",
+      "lectura": [
+        "El múltiplo me dice que al 24-Dic estoy pagando 48x la utilidad que genera, mientras que el 10-Dic antes del reporte daba 51.4x.",
+        "El movimiento diría que sale implícitamente de la expectativa de crecimiento. El margen subió, pero la expectativa de crecimiento se redujo y ajusta el múltiplo para reflejar eso. (No sé qué noticia habrá cambiado el crecimiento, pero seguramente estará relacionado a algo del reporte.)",
+        "Esperaba mayor crecimiento y ahora espera menos."
+      ],
+      "contraste": [
+        "Faltó leer el dato: 1 ÷ 48 = 2.1% contra 5.0% del bono. Aceptar ~3 puntos menos supone que la utilidad va a crecer.",
+        "Bien: se ajustó el múltiplo, no la utilidad. Pero la pieza principal del trimestre fueron las ventas (+12.6%), no el margen, que sin reembolsos de aranceles quedó casi igual. Faltó la tasa: el bono subió 0.10 puntos y el rendimiento de Costco, 0.13.",
+        "Es circular: que baje el múltiplo no prueba que bajó la expectativa. La utilidad salió en línea, Jefferies no bajó su estimado, y Morgan Stanley y TD Cowen subieron su precio objetivo. No esperan un peor negocio; el precio ya incluía lo bueno."
+      ],
+      "fuentes": "Precios: Stock Analysis y Yahoo Finance. Utilidad: reportes de Costco; la suma de 12 meses y el ajuste (reembolsos de aranceles $0.15 y $0.26, beneficio fiscal del dividendo especial $0.34) son cálculo de Claude. Estimados y analistas: Earnings Whispers y TIKR. Bono: Investing.com. EV/EBITDA: Yahoo Finance, 25 dic; aún cuenta la caja que salió con el dividendo especial (~0.9x más sin ella)."
+    }
   ]
 }

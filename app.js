@@ -1,4 +1,4 @@
-// Bitácora de inversión — sitio estático. Los datos viven en data/registros.json (listas "tesis" y "conceptos").
+// Bitácora de inversión — sitio estático. Los datos viven en data/registros.json (listas "tesis", "historial" y "conceptos").
 const PASS_HASH = "3ef3e6e542039b668d905faae284e1bb05b538834482c17b66b7d320a16a01fb"; // SHA-256 de la contraseña
 const KEY = "bitacora-ok";
 const state = { data: null };
@@ -84,11 +84,12 @@ if (unlocked()) start();
 
 function route() {
   const h = location.hash.replace(/^#\/?/, "");
-  const tab = ["calibracion", "multiplos", "conceptos"].find(x => h.startsWith(x)) || "tesis";
+  const tab = ["calibracion", "multiplos", "historial", "conceptos"].find(x => h.startsWith(x)) || "tesis";
   document.querySelectorAll("[data-nav]").forEach(a => a.classList.toggle("on", a.dataset.nav === tab));
   if (h.startsWith("t/")) renderThesis(decodeURIComponent(h.slice(2)));
   else if (tab === "calibracion") renderCalibration();
   else if (tab === "multiplos") renderMultiples();
+  else if (tab === "historial") renderHistory();
   else if (tab === "conceptos") renderConcepts();
   else renderHome();
   window.scrollTo(0, 0);
@@ -246,6 +247,37 @@ async function renderMultiples() {
       <tbody>${[...new Set(now.map(r => r.grupo))].map(group).join("")}</tbody></table>
     <p class="muted">El color compara con la mediana de su industria e indica dónde mirar, no qué comprar: a más intensidad, mayor diferencia (desde 10%). n. d.: sin dato o utilidad negativa.${cols > 5 ? " Vs. su historia: EV/EBITDA contra su propia mediana." : ""}</p>
     <p class="muted"><b>Yahoo Finance, sin recalcular:</b> EV/EBITDA y P/E (últimos 12 meses; utilidad contable, con extraordinarios) y crecimiento esperado (consenso de analistas: utilidad por acción del próximo año fiscal contra el actual). <b>Cálculo propio con datos de Yahoo:</b> medianas, colores y deuda neta/EBITDA = (deuda total − efectivo e inversiones de corto plazo) ÷ EBITDA; negativa = más efectivo que deuda.</p>`;
+}
+
+// ---------- Historial (práctica de lectura; los cambios, el P/E y el rendimiento se calculan aquí) ----------
+const PREGUNTAS = ["Qué me rinde hoy contra el bono y qué supone", "Qué lo movió y qué noticia lo explica", "Qué esperaba el mercado, qué cree ahora y con qué evidencia"];
+function renderHistory() {
+  const chg = ([a, b]) => { const x = 100 * (b / a - 1); return `${x < 0 ? "−" : "+"}${Math.abs(x).toFixed(1)}%`; };
+  const usd = x => "$" + x.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const kpi = (l, v, n) => `<div class="kpi"><span>${l}</span><b>${v}</b><small>${n}</small></div>`;
+  const entry = (h, i) => {
+    const pe = u => h.precio.map((p, j) => p / u[j]), x = v => v.map(n => n.toFixed(1) + "x").join(" → "), d = v => v.map(usd).join(" → ");
+    const tot = pe(h.upa), lim = pe(h.upa_limpia), pares = Object.entries(h.pares);
+    return `<details class="block hist"${i ? "" : " open"}>
+      <summary><h2>${esc(h.empresa)}</h2><span class="muted">${esc(h.grupo)} · ${fmt(h.desde)} → ${fmt(h.hasta)}</span></summary>
+      <div class="kpis">
+        ${kpi("Precio", chg(h.precio), d(h.precio))}
+        ${kpi("Utilidad por acción", chg(h.upa), `${d(h.upa)} · 12 meses`)}
+        ${kpi("Utilidad sin extraord.", chg(h.upa_limpia), d(h.upa_limpia))}
+        ${kpi("P/E", chg(tot), `${x(tot)} · sin extraord. ${chg(lim)}`)}
+        ${kpi("Rinde hoy", (100 / tot[1]).toFixed(1) + "%", `bono a 10 años ${h.bono.map(b => b.toFixed(2) + "%").join(" → ")}`)}
+        ${kpi("EV/EBITDA", h.ev_ebitda[0].toFixed(1) + "x", `mediana de su industria ${h.ev_ebitda[1].toFixed(1)}x`)}
+        ${kpi("Sus pares", chg([1, median(pares.map(([, p]) => p[1] / p[0]))]), `mediana · ${pares.map(([n, p]) => `${esc(n)} ${chg(p)}`).join(" · ")}`)}
+      </div>
+      <p><b>Noticia:</b> ${esc(h.noticia)}</p>
+      <div class="list">${PREGUNTAS.map((q, j) => `<div class="step"><h3><span class="n">${j + 1}</span>${q}</h3>
+        <div class="label">Mi lectura</div><p>${esc(h.lectura[j])}</p>
+        <div class="label">Contraste</div><p>${esc(h.contraste[j])}</p></div>`).join("")}</div>
+      <p class="muted"><b>Fuentes:</b> ${esc(h.fuentes)}</p></details>`;
+  };
+  $("#view").innerHTML = `
+    <section class="hero"><h1>Historial</h1><p>Práctica semanal: qué dice el múltiplo, qué lo movió y qué percibe el mercado.</p></section>
+    ${(state.data.historial || []).slice().sort((a, b) => b.hasta.localeCompare(a.hasta)).map(entry).join("") || `<p class="empty">Aún no hay lecturas.</p>`}`;
 }
 
 // ---------- Conceptos ----------
