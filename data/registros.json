@@ -407,11 +407,11 @@
     },
     {
       "concepto": "EV/EBITDA",
-      "clic": "Es el precio por metro cuadrado de un negocio: cuánto pago por cada peso que genera. Solo sirve contra negocios parecidos."
+      "clic": "Es el precio del depa completo: cuántas veces pago lo que genera el negocio por sí mismo, sin importar si el dueño lo compró de contado o con hipoteca. Solo sirve contra negocios parecidos."
     },
     {
       "concepto": "EV/EBITDA o P/E",
-      "clic": "EV/EBITDA me dice qué tan caro está el negocio contra sus pares. P/E me dice cuánto pago por la utilidad que me toca como accionista."
+      "clic": "El mismo depa, dos preguntas. EV/EBITDA: ¿el negocio está caro? P/E: ¿mi parte está cara, después de pagar banco, impuestos y desgaste? Si cuentan historias distintas, primero reviso la deuda."
     },
     {
       "concepto": "Caro no es eficiente",
