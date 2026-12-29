@@ -296,7 +296,9 @@ const METAS = { puente: 48, modelo: 8, caso: 4 };
 const PUNTOS = { // clave: [nombre, aciertos para cerrarlo, seguidos]
   flujo: ["De utilidad a flujo libre", 5, true], piezas: ["Atribuir por piezas", 5, true], extraordinarios: ["Calidad de utilidades", 5, true],
   roic: ["Crecimiento y ROIC", 3, true], tasa: ["Sensibilidad a la tasa", 3, true], tres_estados: ["Tres estados", 3, true],
-  concluir: ["Concluir y terminar", 6, false], credito: ["Crédito", 3, false] };
+  concluir: ["Concluir y terminar", 6, false], credito: ["Crédito", 3, false],
+  politica: ["Política de inversión", 3, true], cartera: ["Construcción de cartera", 3, true], eficiencia: ["Eficiencia patrimonial", 3, true],
+  transaccion: ["Valuar una transacción", 2, true], defensa: ["Defender la recomendación", 3, true] };
 const RAMAS = [["Valuación", "Ene–mar"], ["Finanzas corporativas y crédito", "Abr–jun"], ["Private equity y fusiones", "Jul–sep"], ["Cartera y patrimonio", "Oct–dic"]];
 function entregas() {
   const d = state.data;
