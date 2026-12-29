@@ -420,6 +420,10 @@
     {
       "concepto": "Probabilidad",
       "clic": "Tengo cierta confianza, con una razón, de que X va a pasar, y tomo Y acción según cuánto me dolería que no pase. Como manejar: casi seguro llego bien, pero me pongo el cinturón. 90% no es \"no falla\", es \"falla poco\"."
+    },
+    {
+      "concepto": "Cuándo entrar",
+      "clic": "No decido entrar en el futuro: decido hoy, con mis supuestos actuales del futuro. Como un depa: si piden más de lo máximo que yo pagaría, no es una buena compra para mí. Si cambian mis supuestos, cambia mi máximo."
     }
   ],
   "historial": [
