@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-28",
+  "actualizado": "2026-12-29",
   "rumbo": {
     "rumbo": "Decidir a qué precio Coca-Cola me rinde al menos 8% anual en los próximos 5 años.",
     "uso": "práctica",
@@ -7,6 +7,130 @@
     "termina": "Tenga escritos mi precio de compra, mi confianza y qué me haría cambiar de opinión. Fecha límite: 15 de enero de 2027, con lo que tenga."
   },
   "tesis": [
+    {
+      "id": "2026-12-kof-no-alcanza",
+      "titulo": "Coca-Cola FEMSA a ~$224: no alcanza lo que le exijo",
+      "fecha": "2026-12",
+      "estado": "abierta",
+      "horizonte": "5 años (a dic-2031)",
+      "proxima_revision": "2027-10-31",
+      "activos": [
+        "KOFUBL"
+      ],
+      "uso": "práctica",
+      "pregunta": "¿KOFUBL puede rendir al menos 12.7% anual en pesos durante 5 años?",
+      "respuesta": "A ~$224 no: espero ~10.1% anual en pesos.",
+      "metricas": [
+        {
+          "etiqueta": "Precio",
+          "valor": "$223.89",
+          "nota": "por unidad, 29-dic-2026"
+        },
+        {
+          "etiqueta": "P/U 12m",
+          "valor": "19.4x",
+          "nota": "~15x al cierre de 2025"
+        },
+        {
+          "etiqueta": "Exijo",
+          "valor": "12.7%",
+          "nota": "CAPM en pesos; rango 12.0–13.3%"
+        },
+        {
+          "etiqueta": "Espero",
+          "valor": "~10.1%",
+          "nota": "bono M a 10 años: 9.33%"
+        },
+        {
+          "etiqueta": "Ventas",
+          "valor": "7.0%",
+          "nota": "anual; 6.2% en 9M 2026"
+        },
+        {
+          "etiqueta": "Margen operativo",
+          "valor": "14%",
+          "nota": "sin seguros; 13.3% en 9M 2026"
+        },
+        {
+          "etiqueta": "Dividendo",
+          "valor": "3.5%",
+          "nota": "$7.74 por unidad (2026)"
+        }
+      ],
+      "partida": [
+        "2019–2025: volumen comparable +3.4% anual, precio por caja +4.4% en pesos y ventas totales +7.0%. Volumen y precio suman más que las ventas porque el precio por caja no captura todos los ingresos.",
+        "9M 2026: volumen +3.4% y ventas +6.2%, pero los gastos de operación subieron 11.6%.",
+        "Margen operativo sin seguros: 14.9% en 2024, 14.2% en 2025 y 13.3% en 9M 2026.",
+        "KOF habla de alcanzar la inflación y cubrir costos con precios; no da meta para 2027.",
+        "En contra: el mismo filtro, aplicado al cierre de cada año de 2021 a 2025, la habría rechazado siempre, y siempre rindió más de lo exigido."
+      ],
+      "razonamiento": [
+        {
+          "texto": "Ventas",
+          "valor": "7.0%",
+          "nota": "ritmo de 2019 a 2025"
+        },
+        {
+          "op": "+",
+          "texto": "Margen de 14.2% a 14%",
+          "valor": "−0.3%",
+          "nota": "baja la mercadotecnia tras el Mundial, pero las reformas laborales en México y Brasil absorben el alivio"
+        },
+        {
+          "op": "+",
+          "texto": "Dividendo entre precio",
+          "valor": "3.5%"
+        },
+        {
+          "op": "=",
+          "texto": "Rendimiento esperado",
+          "valor": "≈ 10.1%",
+          "nota": "múltiplo constante",
+          "total": true
+        },
+        {
+          "op": "vs",
+          "texto": "Lo que exijo",
+          "valor": "12.7%"
+        }
+      ],
+      "conclusion": "A ~$224, KOFUBL me rendiría cerca de 10.1% anual en pesos a 5 años y no alcanza el 12.7% que le exijo. Además, el múltiplo ya subió de ~15 a ~19 veces: parte de la recuperación está en el precio.",
+      "me_equivoque_si": "en 2027 las ventas crecen 9.5% o más en pesos y el margen operativo sin seguros es de 14% o más.",
+      "elementos": [
+        {
+          "id": "c1",
+          "tipo": "confirma",
+          "texto": "Las ventas en pesos crecen menos de lo necesario",
+          "umbral": "< 9.5% en 2027",
+          "estado": "pendiente",
+          "ultimo": "6.2%",
+          "ultimo_fecha": "9M 2026"
+        },
+        {
+          "id": "r1",
+          "tipo": "refuta",
+          "texto": "Ventas y margen alcanzan juntos lo necesario",
+          "umbral": "Ventas ≥ 9.5% y margen sin seguros ≥ 14% en 2027",
+          "estado": "pendiente",
+          "ultimo": "6.2% y 13.3%",
+          "ultimo_fecha": "9M 2026"
+        }
+      ],
+      "evolucion": [],
+      "proximo": "Reporte 3T-2027 (octubre de 2027) como revisión intermedia; se decide con el reporte anual de 2027 (~febrero de 2028).",
+      "resultado": null,
+      "autoevaluacion": null,
+      "anexos": [
+        {
+          "titulo": "Prueba del filtro en años anteriores",
+          "contenido": "Compra al cierre de cada año, rendimiento anual en pesos hasta dic-2026.\n\n| Cierre | Esperado | Exigido | Real | Real sin cambio de múltiplo |\n|---|---|---|---|---|\n| 2021 | 8.3% | 10.9% | 19.6% | 13.6% |\n| 2022 | 6.0% | 12.3% | 18.5% | 10.4% |\n| 2023 | 7.9% | 12.8% | 15.6% | 11.1% |\n| 2024 | 9.8% | 13.8% | 22.7% | 4.9% |\n| 2025 | 11.9% | 12.6% | 36.5% | 6.2% |\n\nLa mayor parte de la diferencia vino del múltiplo, que el filtro supone constante. Es una sola acción y los periodos terminan en el mismo precio, así que no son pruebas independientes. Esperado = ventas de los 5 años ya reportados + dividendo; exigido = bono M de cada diciembre + 3.4 puntos."
+        },
+        {
+          "titulo": "Si el múltiplo regresa a 15 veces",
+          "contenido": "Con las mismas ventas, margen y dividendo, el rendimiento bajaría de ~10.1% a ~4.8% anual."
+        }
+      ]
+    },
     {
       "id": "2026-12-ko-cara",
       "titulo": "Coca-Cola a ~$93: cara para exigirle 8%",
