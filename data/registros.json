@@ -1,10 +1,10 @@
 {
   "actualizado": "2026-12-29",
   "rumbo": {
-    "rumbo": "Decidir a qué precio Coca-Cola me rinde al menos 8% anual en los próximos 5 años.",
+    "rumbo": "Valuar Kimberly-Clark de México, P&G, Banorte y Netflix, y escribir una tesis de cada una antes de su reporte del 4T-2026.",
     "uso": "práctica",
-    "ahora": "Terminado el 28 de diciembre de 2026: a ~$93 no compro; precio de compra ~$51 (provisional), confianza 20%. Siguiente rumbo por definir.",
-    "termina": "Tenga escritos mi precio de compra, mi confianza y qué me haría cambiar de opinión. Fecha límite: 15 de enero de 2027, con lo que tenga."
+    "ahora": "Empieza Kimberly-Clark de México. Metas: Kimberly 5 ene · P&G 9 ene · Banorte 14 ene · Netflix 19 ene. Reportes: Kimberly ~19 ene (estimada) · Banorte ~21 ene (estimada) · Netflix 21 ene, al cierre · P&G 22 ene, antes de abrir.",
+    "termina": "Cada una tenga escritos su precio de compra, su confianza y qué me haría cambiar de opinión, antes de conocer su reporte."
   },
   "tesis": [
     {
@@ -137,7 +137,7 @@
       "fecha": "2026-12",
       "estado": "abierta",
       "horizonte": "5 años (a dic-2031)",
-      "proxima_revision": "2027-02-15",
+      "proxima_revision": "2027-02-09",
       "activos": [
         "KO"
       ],
@@ -234,7 +234,7 @@
         }
       ],
       "evolucion": [],
-      "proximo": "Reporte 4T-2026 (~mediados de feb-2027): fijar la base de UPA 2026 y volver a calcular el precio de compra.",
+      "proximo": "Reporte 4T-2026 (9-feb-2027, estimada; Coca-Cola aún no la confirma): fijar la base de UPA 2026 y volver a calcular el precio de compra.",
       "resultado": null,
       "autoevaluacion": null,
       "anexos": [
@@ -250,7 +250,7 @@
       "fecha": "2026-12",
       "estado": "refutada",
       "horizonte": "5 años (a dic-2031)",
-      "proxima_revision": "2027-02-15",
+      "proxima_revision": "2027-02-09",
       "activos": [
         "KO"
       ],
