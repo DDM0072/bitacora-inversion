@@ -1,9 +1,9 @@
 {
-  "actualizado": "2026-12-29",
+  "actualizado": "2026-12-31",
   "rumbo": {
-    "rumbo": "Practicar el analizar, entender y valuar: ¿Kimberly-Clark de México, P&G, Banorte y Netflix cumplen con el rendimiento que les exijo?",
+    "rumbo": "Practicar el analizar, entender y valuar: ¿Arca Continental, Kimberly-Clark de México, P&G, Banorte y Netflix cumplen con el rendimiento que les exijo?",
     "uso": "práctica",
-    "ahora": "Empieza Kimberly-Clark de México. Metas: Kimberly 5 ene · P&G 9 ene · Banorte 14 ene · Netflix 19 ene. Reportes: Kimberly ~19 ene (estimada) · Banorte ~21 ene (estimada) · Netflix 21 ene, al cierre · P&G 22 ene, antes de abrir.",
+    "ahora": "Primero termino Arca Continental: ¿puede rendir 12.3% anual en pesos (CAPM) en 5 años? Falta capturar 2025 y los últimos periodos. Después, Kimberly-Clark de México. Metas: Kimberly 5 ene · P&G 9 ene · Banorte 14 ene · Netflix 19 ene. Reportes: Kimberly ~19 ene (estimada) · Banorte ~21 ene (estimada) · Netflix 21 ene, al cierre · P&G 22 ene, antes de abrir.",
     "termina": "Cada una tenga, antes de su reporte del 4T-2026, un filtro rápido con rendimiento esperado contra exigido, mi conclusión y qué me haría cambiar de opinión. Sin modelo completo."
   },
   "tesis": [
@@ -402,6 +402,26 @@
         {
           "titulo": "Escenarios a 10 años (después 4.5%)",
           "contenido": "- Pesimista: ventas 7%, margen igual → ~$607.\n- Base: ventas 9%, margen +1 décima/año, utilidad ~12% → ~$897.\n- Optimista: ventas 10%, margen +2 décimas/año, utilidad ~16% → ~$1,226."
+        },
+        {
+          "titulo": "Precio de compra: por recalcular",
+          "contenido": "- Se conserva el margen de seguridad: 15% bajo el valor base.\n- El valor base debe rehacerse con flujo libre o dividendos: ~$900 descontaba utilidad como si fuera efectivo y usaba 4.5% de perpetuidad. El ~$765 que salía de ahí no se usa para decidir.\n- Condición ligada a ese precio, también por recalcular: me equivoqué si la utilidad por acción crece menos de 10% anual dos años seguidos.\n- Historia por revisar: la utilidad por acción pasó de $5.33 (2016) a $20.76 (2026), ~14.6% anual (EDGAR, vía `macroanalysis`), no ~12–13%.\n- Por investigar: ventas comparables, tiendas nuevas, membresías y margen."
+        },
+        {
+          "titulo": "Qué crecimiento justifica ~$1,049 (por recalcular)",
+          "contenido": "Con 9.1% exigido y 4.5% de perpetuidad, descontando utilidad:\n\n| Crecimiento anual | Años que debe durar |\n|---|---|\n| 8% | ~40 |\n| 10% | ~20 |\n| 12% | ~13–14 |\n| 15% | ~9 |\n\nDCF inverso: ~13.9% anual a 10 años; ~22.6% a 5 años."
+        },
+        {
+          "titulo": "¿Los costos suben antes que las ventas? (año fiscal 2022)",
+          "contenido": "Ventas +16.0%, costo de mercancía +16.8% (margen bruto −65 pb), gastos de operación +6.7%, utilidad operativa +16.2%, utilidad por acción +16.6%.\n\nLa inflación presionó el margen bruto, pero no la utilidad (apalancamiento operativo). El mecanismo más sólido es tasas → exigencia (CAPM)."
+        },
+        {
+          "titulo": "QQQ: qué rinde a cinco años (dic-2026)",
+          "contenido": "$656, ~24.6x la utilidad pasada (~18.7x la esperada); CAPM ~11.35% (beta 1.27).\n\n| Crecimiento | Múltiplo | Rendimiento anual |\n|---|---|---|\n| 10% | constante | ~10% |\n| 10% | baja a 20x | ~5.5% |\n| ~12% | constante | 12% |\n| ~17% | baja a 20x | 12% |\n\nUna meta de 12% es posible, pero no es el escenario base."
+        },
+        {
+          "titulo": "Walmart, caso previo (por recalcular)",
+          "contenido": "Precio $127, ~48x la utilidad pasada; CAPM ~7.65% (beta 0.53). Descontaba utilidad como si fuera efectivo: no usar para decidir.\n\n| Crecimiento a 5 años | Valor al 7.65% |\n|---|---|\n| 5.5% | ~$92 |\n| 7% | ~$98 (al 7%: ~$124) |\n| 9% | ~$106 |\n\nConclusión de entonces: entre cara y precio justo, atractiva cerca de $100. Para 12% anual necesitaría crecer ~10% sostenido."
         }
       ],
       "pregunta": "¿A ~$1,049, Costco le gana a QQQ a cinco años como pieza extra del portafolio?",
@@ -435,12 +455,18 @@
         {
           "etiqueta": "Valor base",
           "valor": "~$897",
-          "nota": "cara ~17%"
+          "nota": "por recalcular con flujo libre",
+          "alerta": true
         },
         {
           "etiqueta": "QQQ",
           "valor": "~10%",
           "nota": "anual a 5 años"
+        },
+        {
+          "etiqueta": "Precio de compra",
+          "valor": "por recalcular",
+          "nota": "margen de seguridad: 15%"
         }
       ],
       "partida": [
