@@ -1,12 +1,152 @@
 {
-  "actualizado": "2026-12-31",
+  "actualizado": "2027-01-01",
   "rumbo": {
     "rumbo": "Practicar el analizar, entender y valuar: ¿Arca Continental, Kimberly-Clark de México, P&G, Banorte y Netflix cumplen con el rendimiento que les exijo?",
     "uso": "práctica",
-    "ahora": "Primero termino Arca Continental: ¿puede rendir 12.3% anual en pesos (CAPM) en 5 años? Falta capturar 2025 y los últimos periodos. Después, Kimberly-Clark de México. Metas: Kimberly 5 ene · P&G 9 ene · Banorte 14 ene · Netflix 19 ene. Reportes: Kimberly ~19 ene (estimada) · Banorte ~21 ene (estimada) · Netflix 21 ene, al cierre · P&G 22 ene, antes de abrir.",
+    "ahora": "Arca Continental terminada: a ~$253 no alcanza el 11.7% que le exijo. Sigue Kimberly-Clark de México. Metas: Kimberly 5 ene · P&G 9 ene · Banorte 14 ene · Netflix 19 ene. Reportes: Kimberly ~19 ene (estimada) · Banorte ~21 ene (estimada) · Netflix 21 ene, al cierre · P&G 22 ene, antes de abrir.",
     "termina": "Cada una tenga, antes de su reporte del 4T-2026, un filtro rápido con rendimiento esperado contra exigido, mi conclusión y qué me haría cambiar de opinión. Sin modelo completo."
   },
   "tesis": [
+    {
+      "id": "2027-01-arca-no-alcanza",
+      "titulo": "Arca Continental a ~$253: no alcanza lo que le exijo",
+      "fecha": "2027-01",
+      "estado": "abierta",
+      "horizonte": "5 años (a dic-2031)",
+      "proxima_revision": "2028-02-28",
+      "activos": [
+        "AC"
+      ],
+      "uso": "práctica",
+      "pregunta": "¿Arca puede rendir al menos 11.7% anual en pesos durante 5 años?",
+      "respuesta": "A ~$253 no: espero ~2.6% anual en pesos.",
+      "metricas": [
+        {
+          "etiqueta": "Precio",
+          "valor": "$252.58",
+          "nota": "por acción, cierre de dic-2026"
+        },
+        {
+          "etiqueta": "P/U 12m",
+          "valor": "23.2x",
+          "nota": "promedio de cierres 2021–2025: 17.2x"
+        },
+        {
+          "etiqueta": "Exijo",
+          "valor": "11.7%",
+          "nota": "CAPM en pesos, inflación del FMI a 5 años"
+        },
+        {
+          "etiqueta": "Espero",
+          "valor": "~2.6%",
+          "nota": "6.7% si el múltiplo no cambia"
+        },
+        {
+          "etiqueta": "Cajas",
+          "valor": "1.5%",
+          "nota": "anual; +2.7% en 9M 2026"
+        },
+        {
+          "etiqueta": "Precio por caja",
+          "valor": "3.0%",
+          "nota": "anual; +4.2% sin tipo de cambio en 9M 2026"
+        },
+        {
+          "etiqueta": "Margen operativo",
+          "valor": "15.5%",
+          "nota": "sin no recurrentes, año 5; 15.6% en 9M 2026"
+        },
+        {
+          "etiqueta": "Dividendo",
+          "valor": "3.0%",
+          "nota": "70% de la utilidad de 12 meses; pagó $8.78 en 2026"
+        },
+        {
+          "etiqueta": "Precio máximo",
+          "valor": "~$172",
+          "nota": "para ganar 11.7% con mi base"
+        }
+      ],
+      "partida": [
+        "2019–2025: cajas +1.3% anual, ingreso por caja +5.9% en pesos y utilidad por acción +12.6%; casi la mitad de ese crecimiento vino del margen neto (5.9% → 7.9%).",
+        "Margen operativo limpio: 13.2% en 2019, 16.6% en 2024, 16.1% en 2025 y 15.6% en 9M 2026.",
+        "Utilidad por acción: +0.1% en 2025 y −7.5% en 9M 2026.",
+        "La empresa espera gastos de ~32% de las ventas en 2026 y 2027; atribuye la presión a costos externos.",
+        "El múltiplo pasó de ~18.5 veces en octubre a ~23 en diciembre de 2026.",
+        "En contra: los analistas recomiendan comprar y esperaban que la utilidad por acción creciera ~11% en 2027 (dato de octubre de 2026)."
+      ],
+      "razonamiento": [
+        {
+          "texto": "Ventas",
+          "valor": "4.5%",
+          "nota": "cajas 1.5% y precio 3.0%"
+        },
+        {
+          "op": "+",
+          "texto": "Margen de 16.1% a 15.5%",
+          "valor": "−0.8%",
+          "nota": "EBITDA de 20% menos 4.5% de depreciación"
+        },
+        {
+          "op": "+",
+          "texto": "Múltiplo de 23 a 19 veces",
+          "valor": "−4.1%",
+          "nota": "entre su historia (17) y sus comparables (19)"
+        },
+        {
+          "op": "+",
+          "texto": "Dividendo entre precio",
+          "valor": "3.0%"
+        },
+        {
+          "op": "=",
+          "texto": "Rendimiento esperado",
+          "valor": "≈ 2.6%",
+          "total": true
+        },
+        {
+          "op": "vs",
+          "texto": "Lo que exijo",
+          "valor": "11.7%"
+        }
+      ],
+      "conclusion": "Arca, comprada a $252.58, no rinde al menos 11.7% anual en pesos a 5 años; espero ~2.6%. Pago 23 veces su utilidad y espero que baje a 19, mientras la utilidad crece solo 3.7% anual.",
+      "me_equivoque_si": "la utilidad por acción crece 9% o más al año en 2027 y 2028.",
+      "elementos": [
+        {
+          "id": "c1",
+          "tipo": "confirma",
+          "texto": "La utilidad por acción crece menos de lo necesario",
+          "umbral": "< 9% en 2027 o en 2028",
+          "estado": "pendiente",
+          "ultimo": "−7.5%",
+          "ultimo_fecha": "9M 2026"
+        },
+        {
+          "id": "r1",
+          "tipo": "refuta",
+          "texto": "La utilidad por acción crece lo necesario dos años seguidos",
+          "umbral": "≥ 9% en 2027 y en 2028",
+          "estado": "pendiente",
+          "ultimo": "−7.5%",
+          "ultimo_fecha": "9M 2026"
+        }
+      ],
+      "evolucion": [],
+      "proximo": "Reporte anual de 2027 (~febrero de 2028) como revisión intermedia; se decide con el de 2028 (~febrero de 2029).",
+      "resultado": null,
+      "autoevaluacion": null,
+      "anexos": [
+        {
+          "titulo": "Escenarios",
+          "contenido": "| | Malo | Base | Bueno |\n|---|---|---|---|\n| Cajas | 0.5% | 1.5% | 2.5% |\n| Precio | 2.0% | 3.0% | 4.5% |\n| Margen al año 5 | 14.5% | 15.5% | 16.5% |\n| Dividendo | 3.0% | 3.0% | 3.0% |\n| Múltiplo al año 5 | 15 | 19 | 23.2 |\n| **Rendimiento** | −5.0% | 2.6% | 10.6% |\n| Precio máximo | $123 | $172 | $241 |"
+        },
+        {
+          "titulo": "Mi tesis contra el consenso",
+          "contenido": "- **Utilidad por acción:** el consenso de octubre de 2026 esperaba +11% en 2027; yo, 3.7% anual.\n- **Precio objetivo a 12 meses:** ~$245–255 según la fuente, casi el precio actual.\n- **Dónde está la diferencia:** con 11% de crecimiento sostenido 5 años, rendiría ~14% si el múltiplo se queda en 23 y ~9.6% si baja a 19. No encontré un consenso público a 5 años."
+        }
+      ]
+    },
     {
       "id": "2026-12-kof-no-alcanza",
       "titulo": "Coca-Cola FEMSA a ~$224: no alcanza lo que le exijo",
