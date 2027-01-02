@@ -31,3 +31,19 @@ fecha,grupo,empresa,ticker,ev_ebitda,pe,deuda_ebitda,crecimiento,precio,upa
 2026-12-28,Hogar y cuidado personal,Colgate,CL,16.47,37.5,1.21,4.2,96.37,2.57
 2026-12-28,Hogar y cuidado personal,Kimberly-Clark,KMB,11.08,19.77,1.31,4.2,103.585,5.24
 2026-12-28,Hogar y cuidado personal,Church & Dwight,CHD,20.18,33.56,1.39,7.5,109.41,3.26
+2027-01-02,Bebidas,Coca-Cola,KO,24.6,27.34,1.48,5.3,93.24,3.41
+2027-01-02,Bebidas,PepsiCo,PEP,12.03,17.52,2.12,1.9,139.26,7.95
+2027-01-02,Bebidas,Keurig Dr Pepper,KDP,15.79,29.74,5.79,9.3,33.01,1.11
+2027-01-02,Bebidas,Monster,MNST,27.6,39.86,-1.21,13.1,43.85,1.1
+2027-01-02,Autoservicio,Costco,COST,31.34,47.96,-1.02,10.0,1051.37,21.92
+2027-01-02,Autoservicio,Walmart,WMT,22.93,47.03,1.51,11.7,123.21,2.62
+2027-01-02,Autoservicio,Kroger,KR,7.87,13.81,2.93,4.6,68.1,4.93
+2027-01-02,Autoservicio,Target,TGT,9.67,14.27,1.66,-12.0,156.95,11.0
+2027-01-02,Alimentos,Mondelez,MDLZ,13.91,19.81,2.87,10.1,62.79,3.17
+2027-01-02,Alimentos,General Mills,GIS,9.0,,3.93,0.9,30.14,-0.85
+2027-01-02,Alimentos,Hershey,HSY,12.82,19.95,1.52,8.8,176.38,8.84
+2027-01-02,Alimentos,Kraft Heinz,KHC,8.28,,2.98,-2.5,24.07,-2.93
+2027-01-02,Hogar y cuidado personal,Procter & Gamble,PG,16.93,26.0,0.94,6.3,172.63,6.64
+2027-01-02,Hogar y cuidado personal,Colgate,CL,16.11,36.6,1.21,4.2,94.06,2.57
+2027-01-02,Hogar y cuidado personal,Kimberly-Clark,KMB,10.69,18.93,1.31,4.2,99.18,5.24
+2027-01-02,Hogar y cuidado personal,Church & Dwight,CHD,19.59,32.91,1.39,7.5,107.3,3.26
